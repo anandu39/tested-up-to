@@ -1,0 +1,26 @@
+# PHPUnit generated files
+.phpunit.result.cache
+.phpunit.cache/
+
+# Coverage reports
+coverage/
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Authentication credentials
+auth.json
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
