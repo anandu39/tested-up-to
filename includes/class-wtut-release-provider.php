@@ -5,6 +5,10 @@
  * @package TestedUpTo
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Works out which WordPress release to check against and which releases exist.
  *

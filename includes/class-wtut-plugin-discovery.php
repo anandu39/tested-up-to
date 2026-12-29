@@ -5,6 +5,10 @@
  * @package TestedUpTo
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Finds the plugins that a scan should look at.
  *

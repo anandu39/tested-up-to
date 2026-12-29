@@ -1,0 +1,27 @@
+{
+	"name": "tested-up-to",
+	"version": "1.0.0",
+	"description": "Admin screen for the Tested Up To WordPress plugin.",
+	"private": true,
+	"license": "GPL-2.0-or-later",
+	"author": "Anandu Ravikumar",
+	"engines": {
+		"node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+	},
+	"scripts": {
+		"build": "wp-scripts build",
+		"start": "wp-scripts start",
+		"lint:js": "wp-scripts lint-js src",
+		"format": "wp-scripts format src"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^38.0.1"
+	},
+	"dependencies": {
+		"@wordpress/api-fetch": "^8.4.1",
+		"@wordpress/components": "^45.2.1",
+		"@wordpress/element": "^10.4.1",
+		"@wordpress/i18n": "^7.4.1",
+		"@wordpress/icons": "^21.2.1"
+	}
+}

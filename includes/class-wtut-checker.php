@@ -5,6 +5,10 @@
  * @package TestedUpTo
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Compares a plugin's declared "Tested up to" version with a target release.
  *

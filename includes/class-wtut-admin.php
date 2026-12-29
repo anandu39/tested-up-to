@@ -5,6 +5,10 @@
  * @package TestedUpTo
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Adds the Tools > Tested Up To screen.
  *
@@ -30,7 +34,7 @@ class WTUT_Admin {
 	public static function register(): void {
 		add_action( 'admin_menu', array( __CLASS__, 'add_menu' ) );
 		add_action( 'admin_post_' . self::ACTION, array( __CLASS__, 'handle_scan' ) );
-		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_styles' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 		add_filter( 'plugin_action_links_' . WTUT_PLUGIN_BASENAME, array( __CLASS__, 'add_action_link' ) );
 	}
 
@@ -96,18 +100,96 @@ class WTUT_Admin {
 	}
 
 	/**
-	 * Add the screen's styles, only on the screen itself.
+	 * Get the details of the built React screen, when it can run here.
+	 *
+	 * The build is produced by `npm run build`. The screen is only used when
+	 * the build exists and every script it needs is available in this
+	 * WordPress. An older WordPress that lacks one of them would otherwise load
+	 * the page but never start the app, leaving a blank screen. In those cases
+	 * the classic PHP screen is shown instead, so the page always works.
+	 *
+	 * @return array|null Array with dependencies and version from the build, or
+	 *                    null when the classic screen should be used.
+	 */
+	private static function get_react_assets(): ?array {
+		/**
+		 * Filters whether to show the classic PHP screen instead of the React screen.
+		 *
+		 * Useful for debugging, or when another plugin breaks the React screen.
+		 *
+		 * @param bool $use_classic Default false.
+		 */
+		if ( apply_filters( 'wtut_use_classic_screen', false ) ) {
+			return null;
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only switches which screen is displayed.
+		if ( isset( $_GET['wtut_classic'] ) ) {
+			return null;
+		}
+
+		if ( ! is_readable( WTUT_PLUGIN_DIR . 'build/index.js' ) || ! is_readable( WTUT_PLUGIN_DIR . 'build/index.asset.php' ) ) {
+			return null;
+		}
+
+		$asset = include WTUT_PLUGIN_DIR . 'build/index.asset.php';
+
+		if ( ! is_array( $asset ) || ! isset( $asset['dependencies'], $asset['version'] ) || ! is_array( $asset['dependencies'] ) ) {
+			return null;
+		}
+
+		foreach ( $asset['dependencies'] as $handle ) {
+			if ( ! wp_script_is( (string) $handle, 'registered' ) ) {
+				return null;
+			}
+		}
+
+		return $asset;
+	}
+
+	/**
+	 * Add the screen's scripts and styles, only on the screen itself.
 	 *
 	 * @param string $hook Hook suffix of the current admin screen.
 	 */
-	public static function enqueue_styles( $hook ): void {
+	public static function enqueue_assets( $hook ): void {
 		if ( '' === self::$hook_suffix || self::$hook_suffix !== $hook ) {
 			return;
 		}
 
-		wp_register_style( 'wtut-admin', false, array(), WTUT_VERSION );
-		wp_enqueue_style( 'wtut-admin' );
-		wp_add_inline_style( 'wtut-admin', self::get_css() );
+		$asset = self::get_react_assets();
+
+		if ( null === $asset ) {
+			wp_register_style( 'wtut-admin', false, array(), WTUT_VERSION );
+			wp_enqueue_style( 'wtut-admin' );
+			wp_add_inline_style( 'wtut-admin', self::get_css() );
+
+			return;
+		}
+
+		$plugin_file = WTUT_PLUGIN_DIR . 'tested-up-to.php';
+
+		// The standard WordPress component styles, so the screen matches the rest of the admin.
+		wp_enqueue_style( 'wp-components' );
+
+		if ( is_readable( WTUT_PLUGIN_DIR . 'build/style-index.css' ) ) {
+			wp_enqueue_style(
+				'wtut-app',
+				plugins_url( 'build/style-index.css', $plugin_file ),
+				array( 'wp-components' ),
+				(string) $asset['version']
+			);
+			wp_style_add_data( 'wtut-app', 'rtl', 'replace' );
+		}
+
+		wp_enqueue_script(
+			'wtut-app',
+			plugins_url( 'build/index.js', $plugin_file ),
+			$asset['dependencies'],
+			(string) $asset['version'],
+			true
+		);
+		wp_set_script_translations( 'wtut-app', 'tested-up-to', WTUT_PLUGIN_DIR . 'languages' );
 	}
 
 	/**
@@ -265,6 +347,8 @@ class WTUT_Admin {
 		switch ( $source ) {
 			case WTUT_Release_Provider::TARGET_ESTIMATED:
 				return __( 'estimated: no beta or release candidate is available yet', 'tested-up-to' );
+			case WTUT_Release_Provider::TARGET_RELEASED:
+				return __( 'already released and available as an update', 'tested-up-to' );
 			case WTUT_Release_Provider::TARGET_PRERELEASE:
 				return __( 'from the current beta or release candidate', 'tested-up-to' );
 			case WTUT_Release_Provider::TARGET_EXPLICIT:
@@ -280,6 +364,12 @@ class WTUT_Admin {
 	public static function render_page(): void {
 		if ( ! current_user_can( self::capability() ) ) {
 			wp_die( esc_html__( 'You do not have permission to view this page.', 'tested-up-to' ), '', array( 'response' => 403 ) );
+		}
+
+		if ( null !== self::get_react_assets() ) {
+			self::render_react_page();
+
+			return;
 		}
 
 		$result = WTUT_Scanner::get_last_result();
@@ -307,6 +397,20 @@ class WTUT_Admin {
 		self::render_table( $result );
 
 		echo '<p class="description">' . esc_html__( '"Tested up to" is the version declared by the plugin author. It is not proof that a plugin works or does not work with that release.', 'tested-up-to' ) . '</p>';
+		echo '</div>';
+	}
+
+	/**
+	 * Print the page that the React app takes over.
+	 *
+	 * The placeholder text is what shows for a moment while the script loads.
+	 * The app replaces it once it starts.
+	 */
+	private static function render_react_page(): void {
+		echo '<div class="wrap wtut-wrap">';
+		echo '<h1>' . esc_html__( 'Tested Up To', 'tested-up-to' ) . '</h1>';
+		echo '<div id="wtut-app"><p>' . esc_html__( 'Loading…', 'tested-up-to' ) . '</p></div>';
+		echo '<noscript><p>' . esc_html__( 'This screen needs JavaScript. Turn it on in your browser, or run "wp tested-up-to check" from the command line.', 'tested-up-to' ) . '</p></noscript>';
 		echo '</div>';
 	}
 

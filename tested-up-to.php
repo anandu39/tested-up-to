@@ -1,15 +1,16 @@
 <?php
 /**
  * Plugin Name:       Tested Up To
- * Description:       A WP-CLI command that checks active plugins against an upcoming WordPress release.
+ * Description:       Checks which active plugins have not been tested with the next WordPress release, from the WordPress admin or WP-CLI.
  * Version:           1.0.0
- * Requires at least: 6.0
+ * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            Anandu Ravikumar
  * Author URI:        https://anandu39.github.io/Anandu-Ravikumar/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       tested-up-to
+ * Domain Path:       /languages
  *
  * @package TestedUpTo
  */
@@ -42,10 +43,15 @@ define( 'WTUT_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 /**
  * Load the classes every part of the plugin shares.
  *
- * The WP-CLI command and, later, the admin screen both need these. The scanner
- * is the single place a scan is run, so both produce the same results.
+ * The WP-CLI command, the admin screen and the REST routes all need these. The
+ * scanner is the single place a scan is run, so every one of them produces the
+ * same results. The extensions class is loaded before the scanner because the
+ * scanner tells add-ons when a scan has finished.
  */
 function wtut_load_core() {
+	require_once WTUT_PLUGIN_DIR . 'includes/class-wtut-extensions.php';
+	require_once WTUT_PLUGIN_DIR . 'includes/class-wtut-notices.php';
+	require_once WTUT_PLUGIN_DIR . 'includes/class-wtut-whats-new.php';
 	require_once WTUT_PLUGIN_DIR . 'includes/class-wtut-checker.php';
 	require_once WTUT_PLUGIN_DIR . 'includes/class-wtut-release-provider.php';
 	require_once WTUT_PLUGIN_DIR . 'includes/class-wtut-plugin-discovery.php';

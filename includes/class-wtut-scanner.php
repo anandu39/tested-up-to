@@ -13,6 +13,11 @@
  * newest result is stored, so the admin screen can show it without scanning
  * again on every page load.
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class WTUT_Scanner {
 
 	/**

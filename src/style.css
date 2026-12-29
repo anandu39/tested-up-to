@@ -1,0 +1,346 @@
+/**
+ * Styles for the Tools > Tested Up To screen.
+ *
+ * Every class starts with "wtut-" so nothing here can touch other screens.
+ * Colours match the status badges and cards, and the same set is used on the
+ * classic PHP screen.
+ */
+
+.wtut-app {
+	max-width: 1200px;
+}
+
+.wtut-muted {
+	color: #646970;
+}
+
+/* Scan form
+ * Everything sits on one baseline: the controls are all 40px tall and line up
+ * with the bottom of the drop-down, so the label above it does not push the
+ * checkboxes and the button out of line.
+ */
+.wtut-scan-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px 24px;
+	margin: 12px 0 16px;
+}
+
+.wtut-scan-form .components-base-control {
+	min-width: 260px;
+}
+
+.wtut-scan-form__custom {
+	width: 140px;
+	min-height: 40px;
+}
+
+.wtut-scan-form__check {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 40px;
+}
+
+.wtut-scan-form__check input {
+	margin: 0;
+}
+
+/* Summary */
+.wtut-summary__text {
+	margin: 8px 0;
+}
+
+.wtut-cards {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 12px 0;
+}
+
+.wtut-card {
+	min-width: 110px;
+	padding: 12px 16px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left-width: 4px;
+}
+
+.wtut-card__count {
+	display: block;
+	font-size: 28px;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.wtut-card__label {
+	color: #50575e;
+}
+
+.wtut-card--at-risk {
+	border-left-color: #d63638;
+}
+
+.wtut-card--untested {
+	border-left-color: #dba617;
+}
+
+.wtut-card--unknown {
+	border-left-color: #8c8f94;
+}
+
+.wtut-card--ok {
+	border-left-color: #00a32a;
+}
+
+/* Results table */
+.wtut-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 16px 0 8px;
+}
+
+/* On a narrow screen the table scrolls sideways inside its own box. */
+.wtut-table-wrap {
+	overflow-x: auto;
+}
+
+.wtut-table {
+	table-layout: fixed;
+	min-width: 720px;
+}
+
+.wtut-col-plugin {
+	width: 36%;
+}
+
+.wtut-col-version {
+	width: 14%;
+}
+
+.wtut-col-tested {
+	width: 14%;
+}
+
+.wtut-col-status {
+	width: 16%;
+}
+
+.wtut-col-actions {
+	width: 20%;
+}
+
+.wtut-table th,
+.wtut-table td {
+	padding: 12px 12px;
+	vertical-align: middle;
+	text-align: left;
+}
+
+/* Every plugin is its own tbody, so the stripes follow plugins, not rows. */
+.wtut-table tbody:nth-of-type(even) {
+	background: #f6f7f7;
+}
+
+.wtut-table tbody tr:first-child td {
+	border-top: 1px solid #f0f0f1;
+}
+
+.wtut-table th .components-button.is-link {
+	text-decoration: none;
+}
+
+.wtut-table th .components-button.is-link:hover {
+	text-decoration: underline;
+}
+
+/* The explanation runs under the whole row instead of squeezing into one column. */
+.wtut-reason-row td {
+	padding: 0 12px 14px;
+}
+
+.wtut-reason-row p {
+	margin: 0 0 6px;
+	padding: 8px 12px;
+	border-left: 4px solid #8c8f94;
+	background: #f6f7f7;
+	color: #1d2327;
+	font-size: 13px;
+	font-weight: 500;
+}
+
+/* Colour the explanation by how serious the status is. */
+.wtut-reason-row--at-risk p:first-child {
+	border-left-color: #d63638;
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+.wtut-reason-row--ok p:first-child {
+	border-left-color: #00a32a;
+	background: #edfaef;
+	color: #00450c;
+}
+
+.wtut-reason-row--untested p:first-child {
+	border-left-color: #dba617;
+	background: #fcf9e8;
+	color: #614200;
+}
+
+.wtut-reason-row .wtut-update-note--safe {
+	border-left-color: #00a32a;
+	background: #edfaef;
+	color: #00450c;
+}
+
+.wtut-reason-row .wtut-update-note--caution {
+	border-left-color: #d63638;
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+.wtut-cell-actions .button,
+.wtut-cell-actions .components-button {
+	margin-right: 8px;
+}
+
+.wtut-callout {
+	margin: 0 0 12px;
+	padding: 10px 12px;
+	border-left: 4px solid #8c8f94;
+}
+
+.wtut-callout--warning {
+	border-left-color: #dba617;
+	background: #fcf9e8;
+	color: #614200;
+}
+
+.wtut-modal {
+	max-width: 480px;
+}
+
+.wtut-modal__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.wtut-modal__progress {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.wtut-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 3px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.6;
+	white-space: nowrap;
+}
+
+.wtut-badge--ok {
+	background: #edfaef;
+	color: #00450c;
+}
+
+.wtut-badge--untested {
+	background: #fcf9e8;
+	color: #614200;
+}
+
+.wtut-badge--at-risk {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+.wtut-badge--unknown {
+	background: #f0f0f1;
+	color: #3c434a;
+}
+/* Review banner */
+.wtut-review {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 24px;
+	margin: 0 0 16px;
+	padding: 12px 16px;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #2271b1;
+	background: #fff;
+}
+
+.wtut-review__text p {
+	margin: 4px 0 0;
+	color: #50575e;
+}
+
+.wtut-review__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+/* What's new panel */
+.wtut-whatsnew {
+	margin: 0 0 16px;
+	padding: 16px 20px;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid #00a32a;
+	background: #fff;
+}
+
+.wtut-whatsnew__header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.wtut-whatsnew__header h2 {
+	margin: 6px 0 12px;
+	padding: 0;
+	font-size: 16px;
+}
+
+.wtut-whatsnew__badge {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 2px;
+	background: #edfaef;
+	color: #00450c;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.wtut-whatsnew__list {
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+}
+
+.wtut-whatsnew__list li {
+	display: flex;
+	gap: 8px;
+	margin: 0 0 10px;
+}
+
+.wtut-whatsnew__list svg {
+	flex: none;
+	fill: #00a32a;
+}
+
+.wtut-whatsnew__list p {
+	margin: 2px 0 0;
+	color: #50575e;
+}

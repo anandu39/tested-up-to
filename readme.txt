@@ -1,67 +1,86 @@
 === Tested Up To ===
 Contributors: ananduravi
-Tags: wp-cli, cli, plugins, compatibility, maintenance
-Requires at least: 6.0
-Tested up to: 7.1
+Tags: compatibility, plugins, wp-cli, updates, maintenance
+Requires at least: 6.6
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A WP-CLI command that checks active plugins' declared "Tested up to" versions against an upcoming WordPress release.
+See which active plugins have not been tested with the next WordPress release, from the WordPress admin or with WP-CLI.
 
 == Description ==
 
-Tested Up To helps WordPress developers, agencies, and site owners review plugin compatibility declarations before updating WordPress core.
+Tested Up To helps site owners, developers and agencies review plugin compatibility declarations before updating WordPress core.
 
-Run one WP-CLI command to inspect active plugins and see which plugins declare that they have been tested with the target WordPress version.
+It reads the "Tested up to" version that each active plugin declares, compares it with the WordPress release you are preparing for, and shows a status for every plugin. You can use it in two ways:
 
-The report includes each plugin's name, installed version, declared "Tested up to" version, and a status:
+* **Admin screen:** go to Tools > Tested Up To, press "Scan now", and read the results in a sortable, searchable table.
+* **WP-CLI:** run `wp tested-up-to check` for a report in table, JSON, CSV or YAML form, including a CI-friendly exit status.
 
-* OK - The plugin declares a tested version equal to or newer than the target.
-* Untested - The plugin is one WordPress release behind the target.
-* At risk - The plugin is two or more releases behind, or is one release behind and has not been updated for at least two years (when update-date information is available).
-* Unknown - No usable tested version is available, or the release distance cannot be determined.
+Each plugin gets one of four statuses:
 
-The command can optionally refresh plugin update information, include must-use plugins, filter results, select report fields, and output JSON, CSV, or YAML for automation.
+* **OK:** the plugin declares a tested version equal to or newer than the target.
+* **Untested:** the plugin is one WordPress release behind the target.
+* **At risk:** the plugin is two or more releases behind, or one release behind and has not been updated for at least two years (when the update date is available).
+* **Unknown:** no usable tested version is available, or the release distance cannot be worked out.
 
-Important: "Tested up to" is a compatibility declaration supplied by the plugin author. It is not proof that a plugin is compatible or incompatible with a particular WordPress release. This plugin does not execute compatibility tests.
+Important: "Tested up to" is a compatibility declaration written by the plugin author. It is not proof that a plugin works, or does not work, with a particular WordPress release. This plugin does not run compatibility tests.
 
-== Features ==
+= Updating plugins from the admin screen =
 
-* Scans active plugins.
-* Includes network-activated plugins on multisite installations.
+When a plugin has an update available, the admin screen can run that update for you, but only when the update looks low risk. An update is offered on the screen only when all of these are true:
+
+* the new version says it was tested with the WordPress version you are checking against, or a newer one;
+* WordPress has a download for it, and it fits your WordPress and PHP versions;
+* it does not change the plugin's major version (for example 1.x to 2.x);
+* it is a regular plugin, not a must-use or network-activated plugin, and not Tested Up To itself.
+
+For every other update, the screen explains why and links to the Plugins page, where you can update it in the usual way.
+
+Updates started from the screen are always done by WordPress's own plugin updater, one plugin at a time. There is no bulk update and no automatic update. Before an update starts, you must confirm that you have a recent backup. While it runs, the screen locks and asks you not to refresh or change anything, and only one update can run at a time. The person must have permission to update plugins, and file changes must be allowed on the site.
+
+= Features =
+
+* Scans active plugins, including network-activated plugins on multisite.
 * Optionally includes must-use (MU) plugins.
-* Reads the "Tested up to" header from a plugin's local readme.txt (first 8 KB).
-* Falls back to the tested version stored in WordPress plugin update data.
-* Compares major.minor WordPress versions using release positions.
-* Supports status filtering and custom output fields.
-* Supports table, JSON, CSV, and YAML output.
-* Can refresh plugin update data before reporting.
-* Supports CI workflows with --fail-on.
+* Reads the "Tested up to" header from each plugin's local readme.txt (first 8 KB).
+* Falls back to the tested version stored in WordPress's plugin update data.
+* Works out the target release automatically (a released update, a beta or release candidate, or the next release), or lets you choose one.
+* Compares releases by their position in the release sequence, so 6.9 to 7.0 counts as one release.
+* Filters by status and chooses report fields on the command line.
+* Can refresh plugin update information before reporting, and shows available plugin updates.
+* Supports CI workflows with `--fail-on`.
 
-== Requirements ==
+= Requirements =
 
-* WordPress 6.0 or later.
+* WordPress 6.6 or later.
 * PHP 7.4 or later.
-* WP-CLI.
+* WP-CLI, only if you want to use the command line.
 
 == Installation ==
 
-1. Upload the tested-up-to directory to the /wp-content/plugins/ directory, or install the plugin through the WordPress Plugins screen when it is available in the WordPress.org directory.
+1. Upload the `tested-up-to` folder to the `/wp-content/plugins/` directory, or install the plugin from the Plugins screen.
 2. Activate Tested Up To.
-3. Make sure WP-CLI is installed and available for the WordPress installation.
-4. Run wp help tested-up-to to view the command help.
-
-The plugin registers a WP-CLI command. It does not add a dashboard screen.
+3. Go to Tools > Tested Up To to use the admin screen, or run `wp help tested-up-to` to see the command line help.
 
 == Usage ==
+
+= Admin screen =
+
+1. Go to Tools > Tested Up To.
+2. Choose the WordPress version to check against. "Automatic" is the default and works it out for you. "Other version..." lets you type one, such as 7.3.
+3. Press "Scan now".
+4. Use the status filter, the search box and the column headings to explore the results. Press "Why?" on a row for a plain-words reason.
+
+= WP-CLI =
 
 Check active plugins against the automatically detected target:
 
     wp tested-up-to check
 
-Check against an explicit WordPress version:
+Check against a specific WordPress version:
 
     wp tested-up-to check --target=7.2
 
@@ -81,90 +100,104 @@ Choose report fields:
 
     wp tested-up-to check --fields=plugin,version,tested_up_to,status,source
 
-Output JSON:
+Output JSON, CSV or YAML:
 
     wp tested-up-to check --format=json
 
-Output CSV:
-
-    wp tested-up-to check --format=csv
-
-Output YAML:
-
-    wp tested-up-to check --format=yaml
-
-Fail a CI check when plugins with a selected status are found:
+Fail a CI check when plugins with a chosen status are found:
 
     wp tested-up-to check --fail-on=at-risk
 
-Combine options:
+Command syntax:
 
-    wp tested-up-to check --target=7.2 --check-updates --status=untested --format=json
+    wp tested-up-to check [--target=<version>] [--check-updates] [--status=<status>] [--fields=<fields>] [--format=<format>] [--fail-on=<status>] [--include-mu]
 
-== Command Options ==
-
-wp tested-up-to check [--target=<version>] [--check-updates] [--status=<status>] [--fields=<fields>] [--format=<format>] [--fail-on=<status>] [--include-mu]
-
-* --target=<version> - Target WordPress version. When omitted, the command attempts to discover a beta or release-candidate version and otherwise falls back to the next major.minor version after the installed WordPress core version.
-* --check-updates - Refresh plugin update information before generating the report. Adds the update field to the default report.
-* --status=<status> - Filter the report to ok, untested, at-risk, or unknown.
-* --fields=<fields> - Comma-separated fields. Available fields: plugin, slug, version, tested_up_to, status, source, update.
-* --format=<format> - Output format: table (default), json, csv, or yaml.
-* --fail-on=<status> - Return a non-zero WP-CLI exit status when at least one reported plugin has the selected status.
-* --include-mu - Include must-use plugins in the report.
-
-== Status Details ==
-
-* ok: The declared tested version is equal to or newer than the target.
-* untested: The declared tested version is exactly one release behind the target.
-* at-risk: The declared tested version is at least two releases behind, or it is one release behind and the plugin's last-updated date is at least two years old when that date is available.
-* unknown: The tested version is missing or invalid, or the release distance cannot be calculated from the available release sequence.
-
-Release distance is based on the position of releases in the ordered major.minor sequence. For example, 6.9 to 7.0 is one release, not a difference of minor-version numbers.
+* `--target=<version>`: the WordPress version to check against. When omitted, the command looks for a beta or release candidate, and otherwise uses the next major.minor version after your installed one.
+* `--check-updates`: refresh plugin update information first. Adds the update field to the default report.
+* `--status=<status>`: show only ok, untested, at-risk or unknown.
+* `--fields=<fields>`: comma-separated fields. Available: plugin, slug, version, tested_up_to, status, source, update.
+* `--format=<format>`: table (default), json, csv or yaml.
+* `--fail-on=<status>`: exit with a non-zero status when at least one reported plugin has that status.
+* `--include-mu`: include must-use plugins.
 
 == Data Sources ==
 
-The command checks sources in this order:
+The plugin checks these sources in order:
 
 1. The plugin's local readme.txt, limited to the first 8 KB.
-2. The tested value already stored in WordPress's plugin update transient.
-3. If neither source provides a usable value, the result is unknown.
+2. The tested value already stored in WordPress's plugin update data.
+3. If neither gives a usable value, the result is "unknown".
 
-The Checker does not scrape plugin pages or make network requests. The optional --check-updates flag asks WordPress to refresh plugin update information before the stored update data is read. Automatic target detection may contact the WordPress.org core version-check service to look for a beta or release-candidate offer.
+The checker does not scrape plugin pages. Release distance is measured by position in the ordered major.minor release sequence.
 
-== Multisite ==
+== External services ==
 
-On multisite installations, network-activated plugins are included along with plugins active on the current site. Must-use plugins are excluded unless --include-mu is supplied.
+This plugin can contact the WordPress.org API to find out which WordPress versions exist. It does this to work out the target release and to measure how many releases a plugin is behind.
+
+* **Core version check** (`https://api.wordpress.org/core/version-check/1.7/`): used to look for a beta or release candidate of the next WordPress release. It sends the WordPress version installed on your site. The result is cached for 12 hours.
+* **Core stable check** (`https://api.wordpress.org/core/stable-check/1.0/`): used to get the list of WordPress releases. It sends no data about your site. The result is cached for a week.
+
+These requests happen when a scan runs and the cached result has expired. The plugin sends its own name as the user agent and does not send your site address. As with any web request, the WordPress.org servers can see the IP address of your server.
+
+Both services are provided by WordPress.org: [Privacy policy](https://wordpress.org/about/privacy/) and [Terms of use](https://wordpress.org/about/).
+
+The optional "refresh plugin update data" setting and the `--check-updates` flag use WordPress's own update check, which is part of WordPress core and not of this plugin.
+
+The plugin does not collect, store or send any other data, and it does not track you.
+
+== Source code ==
+
+The admin screen is written in JavaScript (React). The files in the `build` folder are compiled from the human-readable source in the `src` folder, which is included in this plugin.
+
+To rebuild them, install Node.js, open a terminal in the plugin folder, and run:
+
+    npm install
+    npm run build
+
+The build uses `@wordpress/scripts`.
 
 == Frequently Asked Questions ==
 
 = Does an "OK" status guarantee compatibility? =
 
-No. The status only indicates that the plugin author has declared a tested version equal to or newer than the selected target. It does not run tests or guarantee compatibility.
+No. It only means the plugin's author declared a tested version equal to or newer than the target. This plugin does not run tests.
 
 = Why is a plugin marked "Unknown"? =
 
-The plugin may not have a readable Tested up to header in its local readme, and WordPress may not have a usable tested value stored in its plugin update data.
+The plugin may not have a readable "Tested up to" line in its local readme, and WordPress may not have a usable tested value in its plugin update data.
 
-= Does the command update plugins? =
+= Does the plugin update plugins on its own? =
 
-No. --check-updates refreshes WordPress's plugin update information and reports available updates. It does not install or update plugins.
+No. Nothing is ever updated automatically. From the admin screen you can start an update yourself, one plugin at a time, after confirming that you have a backup. Only low-risk updates can be started there. Other updates link to the Plugins page. The WP-CLI command never installs or updates anything.
+
+= Why is there no Update button for some plugins? =
+
+The screen shows the reason on the row. Common reasons are that the new version has not been tested with your target WordPress version, it is a major version change, there is no download (a premium plugin may need a license), or the plugin is a must-use or network-activated plugin.
+
+= Who can use the admin screen? =
+
+Anyone who can update plugins (administrators on most sites). On multisite, network-activated plugins are updated from the Network Admin.
 
 = Does it scan inactive plugins? =
 
-No. The command scans active plugins, including network-activated plugins on multisite. Must-use plugins can be included with --include-mu.
+No. It scans active plugins, including network-activated plugins on multisite. Must-use plugins can be added with the "Include must-use plugins" option or `--include-mu`.
 
-= Does it make compatibility tests? =
+= Can I change who can open the screen? =
 
-No. It reads compatibility declarations and classifies how far behind those declarations are.
+Yes. Use the `wtut_capability` filter to return a different capability.
+
+= Does it delete its data when I remove it? =
+
+Yes. Deleting the plugin removes its saved scan, locks and cached release information. Deactivating it does not.
 
 == Changelog ==
 
 = 1.0.0 =
 
 * Initial release.
-* Added the wp tested-up-to check command.
-* Added active and network-activated plugin scanning.
-* Added optional must-use plugin scanning.
-* Added readme and stored update-transient tested-version sources.
-* Added status classification, report formats, filtering, and CI failure option.
+* Added the Tools > Tested Up To admin screen with scanning, filtering, searching and sorting.
+* Added updating of low-risk plugin updates from the admin screen, one plugin at a time, with a backup confirmation.
+* Added the `wp tested-up-to check` command with table, JSON, CSV and YAML output, status filtering, field selection and `--fail-on`.
+* Added active, network-activated and optional must-use plugin scanning.
+* Added readme and stored update data as sources of the tested version.
+* Added automatic detection of the target WordPress release.
