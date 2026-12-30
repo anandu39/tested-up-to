@@ -4,7 +4,8 @@
 		'wp-api-fetch',
 		'wp-components',
 		'wp-element',
-		'wp-i18n'
+		'wp-i18n',
+		'wp-primitives'
 	),
-	'version' => 'c9e761e19f3ef8947f4e'
+	'version' => '077d2d1e64dfd35a730e'
 );

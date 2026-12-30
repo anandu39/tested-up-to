@@ -9,12 +9,15 @@ import { useCallback, useEffect, useState } from '@wordpress/element';
 import { Button, Notice, Spinner } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
 
+import ExportButtons from './ExportButtons';
+import ProTab from './ProTab';
 import ResultsTable from './ResultsTable';
 import ReviewBanner from './ReviewBanner';
 import ScanForm from './ScanForm';
 import Summary from './Summary';
 import WhatsNew from './WhatsNew';
 import UpdateConfirm from './UpdateConfirm';
+import UpdateNews from './UpdateNews';
 import {
 	dismissNotice,
 	dismissWhatsNew,
@@ -39,6 +42,8 @@ export default function App() {
 	// Hides the review banner the moment a button is pressed.
 	const [ reviewHidden, setReviewHidden ] = useState( false );
 	const [ whatsNewHidden, setWhatsNewHidden ] = useState( false );
+	// Which tab is showing. Both tabs stay mounted, so the scan form keeps what was typed.
+	const [ tab, setTab ] = useState( 'results' );
 
 	const load = useCallback( () => {
 		setIsLoading( true );
@@ -128,6 +133,40 @@ export default function App() {
 		return () => window.removeEventListener( 'beforeunload', guard );
 	}, [ isUpdating ] );
 
+	const tabs = [
+		{ id: 'results', label: __( 'Scan results', 'tested-up-to' ) },
+		{ id: 'pro', label: __( 'Pro', 'tested-up-to' ) },
+	];
+
+	// Left and right arrows, Home and End move between the tabs.
+	const onTabKeyDown = ( event ) => {
+		const index = tabs.findIndex( ( item ) => item.id === tab );
+		let next = null;
+
+		if ( 'ArrowRight' === event.key ) {
+			next = tabs[ ( index + 1 ) % tabs.length ];
+		} else if ( 'ArrowLeft' === event.key ) {
+			next = tabs[ ( index - 1 + tabs.length ) % tabs.length ];
+		} else if ( 'Home' === event.key ) {
+			next = tabs[ 0 ];
+		} else if ( 'End' === event.key ) {
+			next = tabs[ tabs.length - 1 ];
+		}
+
+		if ( null === next ) {
+			return;
+		}
+
+		event.preventDefault();
+		setTab( next.id );
+
+		const button = document.getElementById( `wtut-tab-${ next.id }` );
+
+		if ( button ) {
+			button.focus();
+		}
+	};
+
 	if ( isLoading ) {
 		return (
 			<p>
@@ -176,31 +215,82 @@ export default function App() {
 				/>
 			) }
 
-			<ScanForm
-				targetOptions={ report?.target_options }
-				onScan={ scan }
-				isScanning={ isScanning || isUpdating }
-			/>
+			<div
+				className="nav-tab-wrapper wtut-tabs"
+				role="tablist"
+				aria-label={ __( 'Tested Up To sections', 'tested-up-to' ) }
+			>
+				{ tabs.map( ( item ) => (
+					<button
+						key={ item.id }
+						type="button"
+						role="tab"
+						id={ `wtut-tab-${ item.id }` }
+						aria-selected={ tab === item.id }
+						aria-controls={ `wtut-panel-${ item.id }` }
+						tabIndex={ tab === item.id ? 0 : -1 }
+						className={
+							tab === item.id
+								? 'nav-tab nav-tab-active'
+								: 'nav-tab'
+						}
+						onClick={ () => setTab( item.id ) }
+						onKeyDown={ onTabKeyDown }
+					>
+						{ item.label }
+					</button>
+				) ) }
+			</div>
 
-			{ report && ! report.has_scan && (
-				<p>{ __( 'No scan has been run yet.', 'tested-up-to' ) }</p>
-			) }
-
-			{ report && report.has_scan && <Summary report={ report } /> }
-
-			{ report && report.has_scan && (
-				<ResultsTable
-					plugins={ report.plugins }
-					canUpdate={
-						report.can_update &&
-						! report.update_running &&
-						! isLocked &&
-						! isScanning &&
-						! isUpdating
-					}
-					onUpdate={ setConfirmRow }
+			<div
+				role="tabpanel"
+				id="wtut-panel-results"
+				aria-labelledby="wtut-tab-results"
+				hidden={ 'results' !== tab }
+			>
+				<ScanForm
+					targetOptions={ report?.target_options }
+					onScan={ scan }
+					isScanning={ isScanning || isUpdating }
 				/>
-			) }
+
+				{ report && ! report.has_scan && (
+					<p>{ __( 'No scan has been run yet.', 'tested-up-to' ) }</p>
+				) }
+
+				{ report && report.has_scan && <Summary report={ report } /> }
+
+				{ report && report.has_scan && (
+					<UpdateNews news={ report.news } />
+				) }
+
+				{ report && report.has_scan && (
+					<ExportButtons report={ report } />
+				) }
+
+				{ report && report.has_scan && (
+					<ResultsTable
+						plugins={ report.plugins }
+						canUpdate={
+							report.can_update &&
+							! report.update_running &&
+							! isLocked &&
+							! isScanning &&
+							! isUpdating
+						}
+						onUpdate={ setConfirmRow }
+					/>
+				) }
+			</div>
+
+			<div
+				role="tabpanel"
+				id="wtut-panel-pro"
+				aria-labelledby="wtut-tab-pro"
+				hidden={ 'pro' !== tab }
+			>
+				<ProTab pro={ report?.pro } />
+			</div>
 
 			{ confirmRow && (
 				<UpdateConfirm

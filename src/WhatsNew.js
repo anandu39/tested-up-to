@@ -10,9 +10,9 @@ import { __, sprintf } from '@wordpress/i18n';
 import { check, closeSmall } from '@wordpress/icons';
 
 /**
- * @param {Object}   props           Component props.
- * @param {Object}   props.whatsNew  Keys version, title and items.
- * @param {Function} props.onDismiss Called when the panel is closed.
+ * @param {Object}     props           Component props.
+ * @param {Object}     props.whatsNew  Keys version, title and items.
+ * @param {() => void} props.onDismiss Called when the panel is closed.
  * @return {Element} The panel.
  */
 export default function WhatsNew( { whatsNew, onDismiss } ) {

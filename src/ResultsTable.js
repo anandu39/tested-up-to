@@ -108,11 +108,11 @@ function getRowKey( row ) {
 /**
  * A column heading that sorts the table when pressed.
  *
- * @param {Object}   props
- * @param {string}   props.label  Heading text.
- * @param {string}   props.column Sort key of this column.
- * @param {Object}   props.sort   Current sort: { key, direction }.
- * @param {Function} props.onSort Called with the column key.
+ * @param {Object}                   props
+ * @param {string}                   props.label  Heading text.
+ * @param {string}                   props.column Sort key of this column.
+ * @param {Object}                   props.sort   Current sort: { key, direction }.
+ * @param {(column: string) => void} props.onSort Called with the column key.
  * @return {Element} The heading cell.
  */
 function SortableHeading( { label, column, sort, onSort } ) {
@@ -138,10 +138,10 @@ function SortableHeading( { label, column, sort, onSort } ) {
 }
 
 /**
- * @param {Object}   props
- * @param {Object[]} props.plugins   Rows from the report.
- * @param {boolean}  props.canUpdate Whether update buttons may be shown.
- * @param {Function} props.onUpdate  Called with a row when Update is clicked.
+ * @param {Object}                props
+ * @param {Object[]}              props.plugins   Rows from the report.
+ * @param {boolean}               props.canUpdate Whether update buttons may be shown.
+ * @param {(row: Object) => void} props.onUpdate  Called with a row when Update is clicked.
  * @return {Element} The table with its search and filter.
  */
 export default function ResultsTable( { plugins, canUpdate, onUpdate } ) {
@@ -343,42 +343,53 @@ export default function ResultsTable( { plugins, canUpdate, onUpdate } ) {
 										</span>
 									</td>
 									<td className="wtut-cell-actions">
-										{ canUpdate &&
-											'update' === row.update_action && (
-												<Button
-													variant="secondary"
-													size="small"
-													onClick={ () =>
-														onUpdate( row )
-													}
+										<div className="wtut-actions">
+											{ canUpdate &&
+												'update' ===
+													row.update_action && (
+													<Button
+														variant="secondary"
+														size="small"
+														onClick={ () =>
+															onUpdate( row )
+														}
+													>
+														{ __(
+															'Update',
+															'tested-up-to'
+														) }
+													</Button>
+												) }
+											{ 'plugins-page' ===
+												row.update_action && (
+												<a
+													className="button button-small"
+													href={ row.plugins_url }
 												>
 													{ __(
-														'Update',
+														'Open on Plugins page',
 														'tested-up-to'
 													) }
-												</Button>
+												</a>
 											) }
-										{ 'plugins-page' ===
-											row.update_action && (
-											<a
-												className="button button-small"
-												href={ row.plugins_url }
+											<Button
+												variant="link"
+												aria-expanded={ isOpen }
+												onClick={ () =>
+													toggleRow( key )
+												}
 											>
-												{ __(
-													'Open on Plugins page',
-													'tested-up-to'
-												) }
-											</a>
-										) }
-										<Button
-											variant="link"
-											aria-expanded={ isOpen }
-											onClick={ () => toggleRow( key ) }
-										>
-											{ isOpen
-												? __( 'Hide', 'tested-up-to' )
-												: __( 'Why?', 'tested-up-to' ) }
-										</Button>
+												{ isOpen
+													? __(
+															'Hide',
+															'tested-up-to'
+														)
+													: __(
+															'Why?',
+															'tested-up-to'
+														) }
+											</Button>
+										</div>
 									</td>
 								</tr>
 								{ isOpen && (
@@ -408,6 +419,37 @@ export default function ResultsTable( { plugins, canUpdate, onUpdate } ) {
 														}
 													</p>
 												) }
+											{ row.next_step && (
+												<p className="wtut-next-step">
+													<strong>
+														{ __(
+															'What to do next:',
+															'tested-up-to'
+														) }
+													</strong>{ ' ' }
+													{ row.next_step.text }
+													{ row.next_step.links.map(
+														( link ) => (
+															<span
+																key={ link.url }
+															>
+																{ ' ' }
+																<a
+																	href={
+																		link.url
+																	}
+																	target="_blank"
+																	rel="noopener noreferrer"
+																>
+																	{
+																		link.label
+																	}
+																</a>
+															</span>
+														)
+													) }
+												</p>
+											) }
 										</td>
 									</tr>
 								) }

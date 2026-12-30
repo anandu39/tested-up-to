@@ -141,10 +141,19 @@ class WTUT_List_Table extends WP_List_Table {
 						$result = version_compare( (string) ( $a['version'] ?? '' ), (string) ( $b['version'] ?? '' ) );
 						break;
 					case 'tested_up_to':
-						$result = version_compare(
-							'' === ( $a['tested_up_to'] ?? '' ) ? '0' : (string) $a['tested_up_to'],
-							'' === ( $b['tested_up_to'] ?? '' ) ? '0' : (string) $b['tested_up_to']
-						);
+						// A plugin with no tested version sorts as version 0, so it comes first.
+						$a_tested = (string) ( $a['tested_up_to'] ?? '' );
+						$b_tested = (string) ( $b['tested_up_to'] ?? '' );
+
+						if ( '' === $a_tested ) {
+							$a_tested = '0';
+						}
+
+						if ( '' === $b_tested ) {
+							$b_tested = '0';
+						}
+
+						$result = version_compare( $a_tested, $b_tested );
 						break;
 					case 'status':
 						$result = ( $rank[ $a['status'] ?? '' ] ?? 2 ) <=> ( $rank[ $b['status'] ?? '' ] ?? 2 );

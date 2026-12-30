@@ -5,6 +5,10 @@
  * @package TestedUpTo
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Coordinates plugin discovery and compatibility checks.
  *
@@ -13,11 +17,6 @@
  * newest result is stored, so the admin screen can show it without scanning
  * again on every page load.
  */
-
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
-
 class WTUT_Scanner {
 
 	/**
@@ -124,6 +123,8 @@ class WTUT_Scanner {
 			);
 
 			update_option( self::RESULT_OPTION, $result, false );
+
+			WTUT_Extensions::scan_completed( $result );
 
 			return $result;
 		} finally {

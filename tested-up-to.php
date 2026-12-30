@@ -52,6 +52,8 @@ function wtut_load_core() {
 	require_once WTUT_PLUGIN_DIR . 'includes/class-wtut-extensions.php';
 	require_once WTUT_PLUGIN_DIR . 'includes/class-wtut-notices.php';
 	require_once WTUT_PLUGIN_DIR . 'includes/class-wtut-whats-new.php';
+	require_once WTUT_PLUGIN_DIR . 'includes/class-wtut-news.php';
+	require_once WTUT_PLUGIN_DIR . 'includes/class-wtut-next-step.php';
 	require_once WTUT_PLUGIN_DIR . 'includes/class-wtut-checker.php';
 	require_once WTUT_PLUGIN_DIR . 'includes/class-wtut-release-provider.php';
 	require_once WTUT_PLUGIN_DIR . 'includes/class-wtut-plugin-discovery.php';

@@ -356,9 +356,10 @@ class WTUT_Updater {
 	/**
 	 * Take the update lock.
 	 *
-	 * add_option() fails when the option already exists, and the database
-	 * allows one row per option name, so two requests cannot both succeed. A
-	 * lock older than LOCK_SECONDS is treated as left over from a crash.
+	 * The add_option() function fails when the option already exists, and the
+	 * database allows one row per option name, so two requests cannot both
+	 * succeed. A lock older than LOCK_SECONDS is treated as left over from a
+	 * crash.
 	 *
 	 * @return bool True when this request now holds the lock.
 	 */
@@ -406,12 +407,12 @@ class WTUT_Updater {
 	 * current version is not known, any update counts as a major change.
 	 *
 	 * @param string $current Installed version.
-	 * @param string $new     Offered version.
+	 * @param string $offered Offered version.
 	 * @return bool True when the update should be treated as a major change.
 	 */
-	private static function is_major_change( string $current, string $new ): bool {
+	private static function is_major_change( string $current, string $offered ): bool {
 		$old_parts = explode( '.', $current );
-		$new_parts = explode( '.', $new );
+		$new_parts = explode( '.', $offered );
 
 		if ( (int) $old_parts[0] !== (int) $new_parts[0] ) {
 			return true;

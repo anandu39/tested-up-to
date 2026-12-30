@@ -29,10 +29,10 @@ const FALLBACK_OPTIONS = [
 ];
 
 /**
- * @param {Object}   props
- * @param {Object[]} props.targetOptions Choices from the server: { value, label }.
- * @param {Function} props.onScan        Called with { target, includeMu, refresh }.
- * @param {boolean}  props.isScanning    Whether a scan is running right now.
+ * @param {Object}                    props
+ * @param {Object[]}                  props.targetOptions Choices from the server: { value, label }.
+ * @param {(options: Object) => void} props.onScan        Called with { target, includeMu, refresh }.
+ * @param {boolean}                   props.isScanning    Whether a scan is running right now.
  * @return {Element} The form.
  */
 export default function ScanForm( { targetOptions, onScan, isScanning } ) {
@@ -69,7 +69,10 @@ export default function ScanForm( { targetOptions, onScan, isScanning } ) {
 	return (
 		<form onSubmit={ submit } className="wtut-scan-form">
 			<SelectControl
-				label={ __( 'WordPress version to check against', 'tested-up-to' ) }
+				label={ __(
+					'WordPress version to check against',
+					'tested-up-to'
+				) }
 				value={ choice }
 				options={ options }
 				onChange={ setChoice }
@@ -93,8 +96,9 @@ export default function ScanForm( { targetOptions, onScan, isScanning } ) {
 				</span>
 			) }
 
-			<label className="wtut-scan-form__check">
+			<label className="wtut-scan-form__check" htmlFor="wtut-include-mu">
 				<input
+					id="wtut-include-mu"
 					type="checkbox"
 					checked={ includeMu }
 					onChange={ ( e ) => setIncludeMu( e.target.checked ) }
@@ -102,13 +106,20 @@ export default function ScanForm( { targetOptions, onScan, isScanning } ) {
 				{ __( 'Include must-use plugins', 'tested-up-to' ) }
 			</label>
 
-			<label className="wtut-scan-form__check">
+			<label
+				className="wtut-scan-form__check"
+				htmlFor="wtut-refresh-data"
+			>
 				<input
+					id="wtut-refresh-data"
 					type="checkbox"
 					checked={ refresh }
 					onChange={ ( e ) => setRefresh( e.target.checked ) }
 				/>
-				{ __( 'Refresh plugin update data first (slower)', 'tested-up-to' ) }
+				{ __(
+					'Refresh plugin update data first (slower)',
+					'tested-up-to'
+				) }
 			</label>
 
 			<Button

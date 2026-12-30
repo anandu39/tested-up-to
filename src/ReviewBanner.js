@@ -11,9 +11,9 @@ import { __ } from '@wordpress/i18n';
 import { next, thumbsDown, thumbsUp, unseen } from '@wordpress/icons';
 
 /**
- * @param {Object}   props          Component props.
- * @param {string}   props.url      The review page on WordPress.org.
- * @param {Function} props.onChoose Called with yes, no, skip or never.
+ * @param {Object}                   props          Component props.
+ * @param {string}                   props.url      The review page on WordPress.org.
+ * @param {(action: string) => void} props.onChoose Called with yes, no, skip or never.
  * @return {Element} The banner.
  */
 export default function ReviewBanner( { url, onChoose } ) {

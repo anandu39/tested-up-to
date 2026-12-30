@@ -45,15 +45,29 @@ $wtut_result = ( new WTUT_Scanner() )->scan( $wtut_target );
 $wtut_last   = WTUT_Scanner::get_last_result();
 
 $wtut_check( 'scan returns a row for every plugin', count( $wtut_result['plugins'] ) === $wtut_result['total'] );
-$wtut_check( 'every row has file and scope', 0 === count( array_filter( $wtut_result['plugins'], static function ( $row ) {
-	return empty( $row['file'] ) || empty( $row['scope'] );
-} ) ) );
+$wtut_check(
+	'every row has file and scope',
+	0 === count(
+		array_filter(
+			$wtut_result['plugins'],
+			static function ( $row ) {
+				return empty( $row['file'] ) || empty( $row['scope'] );
+			}
+		)
+	)
+);
 $wtut_check( 'result is stored', null !== $wtut_last && $wtut_last['scan_id'] === $wtut_result['scan_id'] );
 $wtut_check( 'status counts add up to the total', array_sum( WTUT_Scanner::count_by_status( $wtut_result ) ) === $wtut_result['total'] );
 $wtut_check( 'lock is released after a scan', false === get_option( 'wtut_scan_lock' ) && ! WTUT_Scanner::is_running() );
 
 // 2. A live lock blocks a second scan and is left alone.
-update_option( 'wtut_scan_lock', array( 'token' => 'other', 'time' => time() ) );
+update_option(
+	'wtut_scan_lock',
+	array(
+		'token' => 'other',
+		'time'  => time(),
+	)
+);
 $wtut_blocked = false;
 
 try {
@@ -67,7 +81,13 @@ $wtut_check( 'a live lock blocks a second scan', $wtut_blocked );
 $wtut_check( 'a live lock is not taken over', is_array( $wtut_lock ) && 'other' === $wtut_lock['token'] );
 
 // 3. A stale lock is taken over.
-update_option( 'wtut_scan_lock', array( 'token' => 'other', 'time' => time() - 601 ) );
+update_option(
+	'wtut_scan_lock',
+	array(
+		'token' => 'other',
+		'time'  => time() - 601,
+	)
+);
 $wtut_taken = true;
 
 try {

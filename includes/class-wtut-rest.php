@@ -379,6 +379,7 @@ class WTUT_REST {
 			'target_options' => self::build_target_options( $result ),
 			'review'         => WTUT_Notices::for_screen( null !== $result ),
 			'whats_new'      => WTUT_Whats_New::for_screen( WTUT_VERSION ),
+			'news'           => array( 'has_news' => false ),
 		);
 
 		if ( null === $result ) {
@@ -407,6 +408,8 @@ class WTUT_REST {
 				$report['plugins'][] = self::format_row( $row, $target, $transient );
 			}
 		}
+
+		$report['news'] = WTUT_News::build( $report );
 
 		return WTUT_Extensions::filter_report( $report );
 	}
@@ -511,6 +514,7 @@ class WTUT_REST {
 			'status_label'       => WTUT_Admin::status_label( $status ),
 			'reason'             => (string) ( $row['reason'] ?? '' ),
 			'details'            => WTUT_Admin::reason_text( $row, $target ),
+			'next_step'          => WTUT_Next_Step::build( $status, $assess['action'], (string) ( $row['file'] ?? '' ), $transient ),
 			'distance'           => isset( $row['distance'] ) ? (int) $row['distance'] : null,
 			'source'             => (string) ( $row['source'] ?? '' ),
 			'scope'              => $scope,

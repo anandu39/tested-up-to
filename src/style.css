@@ -157,7 +157,7 @@
 	text-decoration: underline;
 }
 
-/* The explanation runs under the whole row instead of squeezing into one column. */
+/* The explanation runs under the whole row, not inside one column. */
 .wtut-reason-row td {
 	padding: 0 12px 14px;
 }
@@ -201,11 +201,6 @@
 	border-left-color: #d63638;
 	background: #fcf0f1;
 	color: #8a2424;
-}
-
-.wtut-cell-actions .button,
-.wtut-cell-actions .components-button {
-	margin-right: 8px;
 }
 
 .wtut-callout {
@@ -266,6 +261,7 @@
 	background: #f0f0f1;
 	color: #3c434a;
 }
+
 /* Review banner */
 .wtut-review {
 	display: flex;
@@ -343,4 +339,185 @@
 .wtut-whatsnew__list p {
 	margin: 2px 0 0;
 	color: #50575e;
+}
+
+/* Update news */
+.wtut-news {
+	margin: 0 0 16px;
+	padding: 16px 20px;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+.wtut-news h2 {
+	margin: 0 0 12px;
+	padding: 0;
+	font-size: 16px;
+}
+
+.wtut-news h3 {
+	margin: 12px 0 6px;
+	font-size: 13px;
+}
+
+.wtut-news__block {
+	display: flex;
+	gap: 8px;
+	margin: 0 0 10px;
+	padding: 10px 12px;
+	border-left: 4px solid #2271b1;
+	background: #f0f6fc;
+	color: #1d2327;
+}
+
+.wtut-news__block--warning {
+	border-left-color: #dba617;
+	background: #fcf9e8;
+	color: #614200;
+}
+
+.wtut-news__block--plugins {
+	border-left-color: #8c8f94;
+	background: #f6f7f7;
+}
+
+.wtut-news__block svg {
+	flex: none;
+}
+
+.wtut-news__block p {
+	margin: 2px 0 0;
+}
+
+.wtut-news__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wtut-news__item {
+	display: flex;
+	gap: 8px;
+	margin: 0 0 8px;
+}
+
+.wtut-news__item p {
+	margin: 2px 0;
+}
+
+.wtut-news__list--ready svg {
+	flex: none;
+	fill: #00a32a;
+}
+
+.wtut-news__list--check svg {
+	flex: none;
+	fill: #d63638;
+}
+
+.wtut-news__list--check p {
+	color: #8a2424;
+	font-weight: 500;
+}
+
+/* Tabs */
+.wtut-tabs {
+	margin: 0 0 16px;
+}
+
+.wtut-tabs .nav-tab {
+	margin-bottom: 0;
+	font-family: inherit;
+	cursor: pointer;
+}
+
+/* Pro tab */
+.wtut-pro h2 {
+	margin: 0 0 8px;
+	padding: 0;
+	font-size: 18px;
+}
+
+.wtut-pro__intro {
+	max-width: 640px;
+	margin: 0 0 16px;
+	color: #50575e;
+}
+
+.wtut-pro__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 12px;
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+}
+
+.wtut-pro__card {
+	display: flex;
+	gap: 12px;
+	margin: 0;
+	padding: 14px 16px;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+.wtut-pro__card svg {
+	flex: none;
+	fill: #2271b1;
+}
+
+.wtut-pro__card p {
+	margin: 4px 0 0;
+	color: #50575e;
+}
+
+.wtut-pro__title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.wtut-pro__badge {
+	padding: 2px 8px;
+	border-radius: 2px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.wtut-pro__badge--planned {
+	background: #f0f0f1;
+	color: #3c434a;
+}
+
+.wtut-pro__badge--available {
+	background: #edfaef;
+	color: #00450c;
+}
+
+.wtut-pro a svg {
+	vertical-align: middle;
+	fill: currentcolor;
+}
+
+/* Export buttons */
+.wtut-export {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin: 12px 0;
+}
+
+.wtut-export__message {
+	color: #50575e;
+}
+
+/* Row actions: the Update button, the Plugins page link and "Why?" */
+.wtut-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
 }

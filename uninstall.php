@@ -62,6 +62,7 @@ if ( is_multisite() ) {
 				'offset' => $wtut_offset,
 			)
 		);
+		$wtut_found    = count( $wtut_site_ids );
 
 		foreach ( $wtut_site_ids as $wtut_site_id ) {
 			switch_to_blog( (int) $wtut_site_id );
@@ -70,7 +71,7 @@ if ( is_multisite() ) {
 		}
 
 		$wtut_offset += $wtut_batch;
-	} while ( count( $wtut_site_ids ) === $wtut_batch );
+	} while ( $wtut_found === $wtut_batch );
 } else {
 	wtut_uninstall_current_site();
 }

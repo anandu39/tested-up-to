@@ -11,11 +11,11 @@ import { Button, CheckboxControl, Modal, Spinner } from '@wordpress/components';
 import { __, sprintf } from '@wordpress/i18n';
 
 /**
- * @param {Object}   props            Component props.
- * @param {Object}   props.row        The plugin row being updated.
- * @param {boolean}  props.isUpdating Whether the update is running right now.
- * @param {Function} props.onConfirm  Called when the person confirms.
- * @param {Function} props.onCancel   Called when the person backs out.
+ * @param {Object}     props            Component props.
+ * @param {Object}     props.row        The plugin row being updated.
+ * @param {boolean}    props.isUpdating Whether the update is running right now.
+ * @param {() => void} props.onConfirm  Called when the person confirms.
+ * @param {() => void} props.onCancel   Called when the person backs out.
  */
 export default function UpdateConfirm( {
 	row,
