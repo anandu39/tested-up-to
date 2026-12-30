@@ -14,6 +14,7 @@ import ProTab from './ProTab';
 import ResultsTable from './ResultsTable';
 import ReviewBanner from './ReviewBanner';
 import ScanForm from './ScanForm';
+import StatusLegend from './StatusLegend';
 import Summary from './Summary';
 import WhatsNew from './WhatsNew';
 import UpdateConfirm from './UpdateConfirm';
@@ -255,7 +256,35 @@ export default function App() {
 				/>
 
 				{ report && ! report.has_scan && (
-					<p>{ __( 'No scan has been run yet.', 'tested-up-to' ) }</p>
+					<div className="wtut-first-scan">
+						<h2>
+							{ __(
+								'Find out which plugins are ready',
+								'tested-up-to'
+							) }
+						</h2>
+						<p>
+							{ __(
+								'Run a scan to see which of your plugins have not been tested with the next WordPress release. It only reads information, and it changes nothing on your site.',
+								'tested-up-to'
+							) }
+						</p>
+						<Button
+							variant="primary"
+							__next40pxDefaultSize
+							isBusy={ isScanning }
+							disabled={ isScanning || isUpdating }
+							onClick={ () =>
+								scan( {
+									target: '',
+									includeMu: false,
+									refresh: false,
+								} )
+							}
+						>
+							{ __( 'Run your first scan', 'tested-up-to' ) }
+						</Button>
+					</div>
 				) }
 
 				{ report && report.has_scan && <Summary report={ report } /> }
@@ -263,6 +292,8 @@ export default function App() {
 				{ report && report.has_scan && (
 					<UpdateNews news={ report.news } />
 				) }
+
+				{ report && report.has_scan && <StatusLegend /> }
 
 				{ report && report.has_scan && (
 					<ExportButtons report={ report } />

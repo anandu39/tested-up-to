@@ -96,6 +96,22 @@ function wtut_register_admin() {
 add_action( 'plugins_loaded', 'wtut_register_admin', 20 );
 
 /**
+ * Add the Tested Up To check to Tools > Site Health.
+ *
+ * Hooked directly so it also works when WordPress runs its scheduled health
+ * check from WP-Cron. The class is only loaded when Site Health asks for it.
+ *
+ * @param array $tests The Site Health tests.
+ * @return array The tests, with ours added.
+ */
+function wtut_register_site_health( $tests ) {
+	require_once WTUT_PLUGIN_DIR . 'includes/class-wtut-site-health.php';
+
+	return WTUT_Site_Health::register( $tests );
+}
+add_filter( 'site_status_tests', 'wtut_register_site_health' );
+
+/**
  * Register the REST API routes used by the admin screen.
  *
  * Hooked straight onto rest_api_init, so ordinary page loads never load these
