@@ -10,6 +10,7 @@
  */
 import { useMemo, useState } from '@wordpress/element';
 import { Button } from '@wordpress/components';
+import { Icon, arrowDown, arrowUp } from '@wordpress/icons';
 import { __, sprintf } from '@wordpress/i18n';
 
 /**
@@ -128,9 +129,11 @@ function SortableHeading( { label, column, sort, onSort } ) {
 			<Button variant="link" onClick={ () => onSort( column ) }>
 				<strong>{ label }</strong>
 				{ isActive && (
-					<span aria-hidden="true">
-						{ sort.direction === 'asc' ? ' ▲' : ' ▼' }
-					</span>
+					<Icon
+						className="wtut-sort-icon"
+						icon={ sort.direction === 'asc' ? arrowUp : arrowDown }
+						size={ 16 }
+					/>
 				) }
 			</Button>
 		</th>

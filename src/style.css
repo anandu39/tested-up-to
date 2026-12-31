@@ -10,6 +10,12 @@
 	max-width: 1200px;
 }
 
+.wtut-sort-icon {
+	margin-left: 2px;
+	vertical-align: middle;
+	fill: currentColor;
+}
+
 .wtut-muted {
 	color: #646970;
 }
