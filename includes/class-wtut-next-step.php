@@ -120,9 +120,9 @@ class WTUT_Next_Step {
 			}
 
 			$slug = self::read( $entry, 'slug' );
-			$slug = is_string( $slug ) && '' !== $slug ? $slug : substr( $id, 6 );
+			$slug = is_string( $slug ) && '' !== $slug ? $slug : substr( (string) strrchr( $id, '/' ), 1 );
 
-			return preg_match( '/^[a-z0-9-]+$/', $slug ) ? $slug : '';
+			return preg_match( '/^[a-z0-9-]+$/D', $slug ) ? $slug : '';
 		}
 
 		return '';

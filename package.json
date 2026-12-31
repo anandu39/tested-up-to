@@ -12,10 +12,13 @@
 		"build": "wp-scripts build",
 		"start": "wp-scripts start",
 		"lint:js": "wp-scripts lint-js src",
-		"format": "wp-scripts format src"
+		"format": "wp-scripts format src",
+		"test:unit": "wp-scripts test-unit-js"
 	},
 	"devDependencies": {
-		"@wordpress/scripts": "^38.0.1"
+		"@wordpress/scripts": "^38.0.1",
+		"vite": "^8.4.6",
+		"vitest": "^5.1.2"
 	},
 	"dependencies": {
 		"@wordpress/api-fetch": "^8.4.1",

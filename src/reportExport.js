@@ -1,182 +1,20 @@
 /**
- * Turns a scan report into text and CSV.
+ * Builds and exports plugin compatibility reports.
  *
- * The builders at the top only work on the data they are given, so they can
- * be tested without a browser. The helpers at the bottom copy to the clipboard
- * and save a file, and those need the browser.
+ * @package
  */
-import { __, _n, sprintf } from '@wordpress/i18n';
 
 /**
- * Status keys, worst first. This is the order they are listed in the report.
- */
-const STATUS_ORDER = [ 'at-risk', 'untested', 'unknown', 'ok' ];
-
-/**
- * Get the heading used for a status in the written report.
+ * Convert a value to a safe CSV cell.
  *
- * @param {string} status Status key.
- * @return {string} Translated heading.
+ * @param {unknown} value Cell value.
+ * @return {string} Quoted CSV cell.
  */
-function getStatusHeading( status ) {
-	switch ( status ) {
-		case 'at-risk':
-			return __( 'At risk', 'tested-up-to' );
-		case 'untested':
-			return __( 'Untested', 'tested-up-to' );
-		case 'ok':
-			return __( 'OK', 'tested-up-to' );
-		default:
-			return __( 'Unknown', 'tested-up-to' );
-	}
-}
+function csvCell( value ) {
+	let text = value === null || value === undefined ? '' : String( value );
 
-/**
- * Write one plugin as a line of the report.
- *
- * @param {Object} row A row from the report.
- * @return {string} The line, starting with a dash.
- */
-function buildRowLine( row ) {
-	const facts = [];
-
-	if ( row.version ) {
-		facts.push(
-			/* translators: %s: plugin version. */
-			sprintf( __( 'version %s', 'tested-up-to' ), row.version )
-		);
-	}
-
-	facts.push(
-		row.tested_up_to
-			? sprintf(
-					/* translators: %s: WordPress version. */
-					__( 'tested up to %s', 'tested-up-to' ),
-					row.tested_up_to
-				)
-			: __( 'no tested version found', 'tested-up-to' )
-	);
-
-	if ( row.update ) {
-		facts.push(
-			/* translators: %s: new plugin version. */
-			sprintf( __( 'update available: %s', 'tested-up-to' ), row.update )
-		);
-	}
-
-	const line = `- ${ row.plugin } (${ facts.join( ', ' ) })`;
-
-	return row.details ? `${ line }: ${ row.details }` : line;
-}
-
-/**
- * Write the whole report as plain text, ready to paste into an email.
- *
- * @param {Object} report   The report from the server, with a scan.
- * @param {string} siteName Name of the site, or an empty string.
- * @return {string} The report.
- */
-export function buildReportText( report, siteName = '' ) {
-	const { scan, counts, plugins } = report;
-	const lines = [];
-
-	lines.push(
-		siteName
-			? sprintf(
-					/* translators: %s: site address. */
-					__( 'Plugin compatibility report for %s', 'tested-up-to' ),
-					siteName
-				)
-			: __( 'Plugin compatibility report', 'tested-up-to' )
-	);
-
-	lines.push(
-		scan.source_text
-			? sprintf(
-					/* translators: 1: WordPress version, 2: where that version came from. */
-					__(
-						'Checked against WordPress %1$s (%2$s).',
-						'tested-up-to'
-					),
-					scan.target,
-					scan.source_text
-				)
-			: sprintf(
-					/* translators: %s: WordPress version. */
-					__( 'Checked against WordPress %s.', 'tested-up-to' ),
-					scan.target
-				)
-	);
-
-	const date = new Date( scan.scanned_at );
-
-	if ( scan.scanned_at && ! Number.isNaN( date.getTime() ) ) {
-		lines.push(
-			sprintf(
-				/* translators: %s: date and time of the scan. */
-				__( 'Scan date: %s', 'tested-up-to' ),
-				date.toLocaleString( undefined, {
-					dateStyle: 'medium',
-					timeStyle: 'short',
-				} )
-			)
-		);
-	}
-
-	lines.push( '' );
-	lines.push(
-		sprintf(
-			/* translators: 1: at risk count, 2: untested count, 3: unknown count, 4: OK count, 5: number of plugins. */
-			_n(
-				'Result: %1$d at risk, %2$d untested, %3$d unknown, %4$d OK (%5$d plugin checked).',
-				'Result: %1$d at risk, %2$d untested, %3$d unknown, %4$d OK (%5$d plugins checked).',
-				plugins.length,
-				'tested-up-to'
-			),
-			counts?.[ 'at-risk' ] ?? 0,
-			counts?.untested ?? 0,
-			counts?.unknown ?? 0,
-			counts?.ok ?? 0,
-			plugins.length
-		)
-	);
-
-	STATUS_ORDER.forEach( ( status ) => {
-		const group = plugins.filter( ( row ) => row.status === status );
-
-		if ( 0 === group.length ) {
-			return;
-		}
-
-		lines.push( '' );
-		lines.push( `${ getStatusHeading( status ) } (${ group.length })` );
-		group.forEach( ( row ) => lines.push( buildRowLine( row ) ) );
-	} );
-
-	lines.push( '' );
-	lines.push(
-		__(
-			'Note: "Tested up to" is the version a plugin\'s author says it was tested with. It is not proof that a plugin works, or does not work, with that release.',
-			'tested-up-to'
-		)
-	);
-
-	return lines.join( '\n' );
-}
-
-/**
- * Make one value safe to put in a CSV file.
- *
- * Plugin names come from outside, and a spreadsheet treats a cell that starts
- * with =, +, - or @ as a formula. A leading quote mark stops that.
- *
- * @param {string|number|null|undefined} value The value.
- * @return {string} The value as a quoted CSV cell.
- */
-function toCsvCell( value ) {
-	let text = null === value || undefined === value ? '' : String( value );
-
-	if ( /^[=+\-@\t\r]/.test( text ) ) {
+	// Prevent spreadsheet formula injection, including after leading whitespace.
+	if ( /^[\s]*[=+\-@]/u.test( text ) ) {
 		text = `'${ text }`;
 	}
 
@@ -184,87 +22,223 @@ function toCsvCell( value ) {
 }
 
 /**
- * Write the plugins as a CSV file.
+ * Build a CSV report.
  *
- * @param {Object[]} rows The plugin rows from the report.
- * @return {string} The CSV text, with Windows-style line breaks.
+ * @param {Array} rows Report plugin rows.
+ * @return {string} CSV content using CRLF line endings.
  */
 export function buildCsv( rows ) {
-	const header = [
-		__( 'Plugin', 'tested-up-to' ),
-		__( 'Version', 'tested-up-to' ),
-		__( 'Tested up to', 'tested-up-to' ),
-		__( 'Status', 'tested-up-to' ),
-		__( 'Update available', 'tested-up-to' ),
-		__( 'Details', 'tested-up-to' ),
+	const headers = [
+		'Plugin',
+		'Version',
+		'Tested up to',
+		'Status',
+		'Update available',
+		'Details',
 	];
 
-	const lines = [ header.map( toCsvCell ).join( ',' ) ];
+	const lines = [ headers.map( csvCell ).join( ',' ) ];
 
-	rows.forEach( ( row ) => {
-		lines.push(
-			[
-				row.plugin,
-				row.version,
-				row.tested_up_to,
-				row.status_label,
-				row.update,
-				row.details,
-			]
-				.map( toCsvCell )
-				.join( ',' )
-		);
+	( Array.isArray( rows ) ? rows : [] ).forEach( ( row ) => {
+		const values = [
+			row?.plugin,
+			row?.version,
+			row?.tested_up_to,
+			row?.status_label || row?.status,
+			row?.update,
+			row?.details,
+		];
+
+		lines.push( values.map( csvCell ).join( ',' ) );
 	} );
 
-	return lines.join( '\r\n' ) + '\r\n';
+	return `${ lines.join( '\r\n' ) }\r\n`;
 }
 
 /**
- * Build a file name for the CSV, such as tested-up-to-wp-7.2-2026-12-18.csv.
+ * Build a safe CSV filename from a report.
  *
- * @param {Object} report The report from the server, with a scan.
- * @return {string} The file name.
+ * @param {Object} report Scan report.
+ * @return {string} Download filename.
  */
 export function buildCsvFilename( report ) {
-	const target = String( report.scan.target || '' ).replace(
-		/[^0-9a-z.-]/gi,
-		''
-	);
-	const date = String( report.scan.scanned_at || '' ).slice( 0, 10 );
+	const target = String( report?.scan?.target || '' )
+		.toLowerCase()
+		.replace( /[^a-z0-9.-]+/g, '-' )
+		.replace( /^[-.]+|[-.]+$/g, '' );
 
-	return [ 'tested-up-to', target && `wp-${ target }`, date ]
-		.filter( Boolean )
-		.join( '-' )
-		.concat( '.csv' );
+	const scannedAt = report?.scan?.scanned_at || '';
+	const date = scannedAt ? new Date( scannedAt ) : null;
+	const datePart =
+		date && ! Number.isNaN( date.getTime() )
+			? date.toISOString().slice( 0, 10 )
+			: '';
+
+	const parts = [ 'tested-up-to' ];
+
+	if ( target ) {
+		parts.push( `wp-${ target }` );
+	}
+
+	if ( datePart ) {
+		parts.push( datePart );
+	}
+
+	return `${ parts.join( '-' ) }.csv`;
 }
 
 /**
- * Copy text to the clipboard.
+ * Format a plugin row for the plain-text report.
  *
- * Browsers only allow the modern clipboard on secure (https or localhost)
- * pages, so an older method is used as a fallback for plain http sites.
+ * @param {Object} row Plugin report row.
+ * @return {string} One-line plugin description.
+ */
+function formatPlugin( row ) {
+	const plugin = String( row?.plugin || 'Unknown plugin' );
+	const version = row?.version ? String( row.version ) : '';
+	const tested = row?.tested_up_to ? String( row.tested_up_to ) : '';
+	const update = row?.update ? String( row.update ) : '';
+	const details = row?.details ? String( row.details ) : '';
+
+	const parts = [];
+
+	if ( version ) {
+		parts.push( `version ${ version }` );
+	}
+
+	if ( tested ) {
+		parts.push( `tested up to ${ tested }` );
+	} else {
+		parts.push( 'no tested version found' );
+	}
+
+	if ( update ) {
+		parts.push( `update available: ${ update }` );
+	}
+
+	const description = parts.length ? ` (${ parts.join( ', ' ) })` : '';
+
+	return `- ${ plugin }${ description }${ details ? `: ${ details }` : '' }`;
+}
+
+/**
+ * Build a readable plain-text compatibility report.
  *
- * @param {string} text The text to copy.
- * @return {Promise<boolean>} True when the text was copied.
+ * @param {Object} report   Scan report.
+ * @param {string} siteName Optional site name.
+ * @return {string} Plain-text report.
+ */
+export function buildReportText( report, siteName = '' ) {
+	const scan = report?.scan || {};
+	const plugins = Array.isArray( report?.plugins ) ? report.plugins : [];
+	const counts = report?.counts || {};
+
+	const title = siteName
+		? `Plugin compatibility report for ${ siteName }`
+		: 'Plugin compatibility report';
+
+	const target = scan.target ? String( scan.target ) : 'unknown';
+	const source = scan.source_text ? ` (${ scan.source_text })` : '';
+
+	const lines = [
+		title,
+		'',
+		`Checked against WordPress ${ target }${ source }.`,
+	];
+
+	const scannedAt = scan.scanned_at ? new Date( scan.scanned_at ) : null;
+
+	if ( scannedAt && ! Number.isNaN( scannedAt.getTime() ) ) {
+		lines.push( `Scan date: ${ scannedAt.toISOString() }` );
+	}
+
+	lines.push( '' );
+
+	const groups = [
+		{
+			key: 'at-risk',
+			title: 'At risk',
+			rows: plugins.filter( ( row ) => row?.status === 'at-risk' ),
+		},
+		{
+			key: 'untested',
+			title: 'Untested',
+			rows: plugins.filter( ( row ) => row?.status === 'untested' ),
+		},
+		{
+			key: 'unknown',
+			title: 'Unknown',
+			rows: plugins.filter( ( row ) => row?.status === 'unknown' ),
+		},
+		{
+			key: 'ok',
+			title: 'OK',
+			rows: plugins.filter( ( row ) => row?.status === 'ok' ),
+		},
+	];
+
+	groups.forEach( ( group ) => {
+		if ( ! group.rows.length ) {
+			return;
+		}
+
+		lines.push( `${ group.title } (${ group.rows.length })` );
+
+		group.rows.forEach( ( row ) => {
+			lines.push( formatPlugin( row ) );
+		} );
+
+		lines.push( '' );
+	} );
+
+	const atRisk = Number.isFinite( Number( counts[ 'at-risk' ] ) )
+		? Number( counts[ 'at-risk' ] )
+		: 0;
+	const untested = Number.isFinite( Number( counts.untested ) )
+		? Number( counts.untested )
+		: 0;
+	const unknown = Number.isFinite( Number( counts.unknown ) )
+		? Number( counts.unknown )
+		: 0;
+	const ok = Number.isFinite( Number( counts.ok ) ) ? Number( counts.ok ) : 0;
+
+	const checked = plugins.length;
+	const pluginWord = checked === 1 ? 'plugin' : 'plugins';
+
+	lines.push(
+		`Result: ${ atRisk } at risk, ${ untested } untested, ${ unknown } unknown, ${ ok } OK (${ checked } ${ pluginWord } checked).`,
+		'',
+		'Note: "Tested up to" is the version a plugin author declares it has tested. It is not proof that the plugin works or does not work with a particular WordPress release.'
+	);
+
+	return lines.join( '\n' );
+}
+
+/**
+ * Copy text to the clipboard, with a fallback for older browsers.
+ *
+ * @param {string} text Text to copy.
+ * @return {Promise<boolean>} Whether the copy succeeded.
  */
 export async function copyText( text ) {
-	if ( window.navigator.clipboard && window.isSecureContext ) {
+	if ( navigator.clipboard?.writeText ) {
 		try {
-			await window.navigator.clipboard.writeText( text );
+			await navigator.clipboard.writeText( text );
 			return true;
 		} catch {
-			// Fall through to the older method.
+			// Continue with the fallback.
 		}
 	}
 
-	const field = document.createElement( 'textarea' );
-	field.value = text;
-	field.setAttribute( 'readonly', '' );
-	field.style.position = 'fixed';
-	field.style.top = '0';
-	field.style.opacity = '0';
-	document.body.appendChild( field );
-	field.select();
+	const textarea = document.createElement( 'textarea' );
+
+	textarea.value = text;
+	textarea.setAttribute( 'readonly', '' );
+	textarea.style.position = 'absolute';
+	textarea.style.left = '-9999px';
+
+	document.body.appendChild( textarea );
+	textarea.select();
 
 	let copied = false;
 
@@ -274,31 +248,34 @@ export async function copyText( text ) {
 		copied = false;
 	}
 
-	document.body.removeChild( field );
+	document.body.removeChild( textarea );
 
 	return copied;
 }
 
 /**
- * Save text as a CSV file through the browser.
+ * Download CSV content as a file in the browser.
  *
- * A byte order mark is added so Excel reads accents and other non-English
- * characters correctly.
- *
- * @param {string} filename File name.
- * @param {string} csv      CSV text.
+ * @param {string} filename Download filename.
+ * @param {string} csv      CSV content.
+ * @return {void}
  */
 export function downloadCsv( filename, csv ) {
-	const blob = new window.Blob( [ '\uFEFF' + csv ], {
-		type: 'text/csv;charset=utf-8',
+	const blob = new Blob( [ '\uFEFF', csv ], {
+		type: 'text/csv;charset=utf-8;',
 	} );
-	const url = window.URL.createObjectURL( blob );
+
+	const url = URL.createObjectURL( blob );
 	const link = document.createElement( 'a' );
 
 	link.href = url;
 	link.download = filename;
+	link.style.display = 'none';
+
 	document.body.appendChild( link );
 	link.click();
 	document.body.removeChild( link );
-	window.URL.revokeObjectURL( url );
+
+	// Allow the browser to begin reading the Blob before releasing its URL.
+	window.setTimeout( () => URL.revokeObjectURL( url ), 1000 );
 }
