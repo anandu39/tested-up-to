@@ -1,0 +1,59 @@
+# Runs the tests and checks. Never builds a zip.
+# Runs on pushes to main, on pull requests, and when release.yml calls it.
+
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Tests and lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+
+      - name: Install PHP dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: PHP coding standards
+        run: composer lint
+
+      - name: PHP tests
+        run: composer test
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install JavaScript dependencies
+        run: npm ci
+
+      - name: JavaScript lint
+        run: npm run lint:js
+
+      - name: JavaScript tests
+        run: npm run test:unit
+
+      - name: Build
+        run: npm run build
+
+      - name: Make sure the committed build matches the source
+        run: |
+          if ! git diff --quiet -- build; then
+            echo "The files in build/ are out of date. Run 'npm run build' and commit them."
+            git diff --stat -- build
+            exit 1
+          fi

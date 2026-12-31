@@ -1,0 +1,54 @@
+# Files and folders left out of the release zip (used by `wp dist-archive`).
+# Kept in the zip: tested-up-to.php, uninstall.php, readme.txt,
+# includes/, src/, build/, languages/
+
+# Version control and editor settings
+.git
+.gitattributes
+.gitignore
+.editorconfig
+.github
+.vscode
+.idea
+
+# Docker and local setup
+docker-compose.yml
+docker-compose.yaml
+Dockerfile
+.dockerignore
+.env
+.env.*
+
+# PHP tooling and tests
+composer.json
+composer.lock
+phpcs.xml.dist
+phpcs.xml
+phpunit.xml.dist
+phpunit.xml
+.phpunit.result.cache
+tests
+vendor
+bin
+
+# JavaScript tooling
+node_modules
+package.json
+package-lock.json
+.eslintrc*
+.prettierrc*
+.stylelintrc*
+webpack.config.js
+src/__tests__
+
+# Project notes, reports and build helpers (not for users)
+.distignore
+build-release.ps1
+HANDOFF-PROMPT.md
+GIT-REPORT.txt
+PROJECT-INVENTORY.txt
+*.md
+*.zip
+*.log
+.DS_Store
+Thumbs.db

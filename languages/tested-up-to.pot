@@ -1,0 +1,1003 @@
+# Copyright (C) 2026 Anandu Ravikumar
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-31T09:10:42+00:00\n"
+"Project-Id-Version: Tested Up To 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tested-up-to\n"
+"X-Domain: tested-up-to\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: tested-up-to.php:3
+#: includes/class-wtut-admin.php:73
+#: includes/class-wtut-admin.php:74
+#: includes/class-wtut-admin.php:378
+#: includes/class-wtut-admin.php:411
+msgid "Tested Up To"
+msgstr ""
+
+#. Description of the plugin
+#: tested-up-to.php:4
+msgid "Checks which active plugins have not been tested with the next WordPress release, from the WordPress admin or WP-CLI."
+msgstr ""
+
+#. Author of the plugin
+#: tested-up-to.php:8
+msgid "Anandu Ravikumar"
+msgstr ""
+
+#. Author URI of the plugin
+#: tested-up-to.php:9
+msgid "https://anandu39.github.io/Anandu-Ravikumar/"
+msgstr ""
+
+#: includes/class-wtut-admin.php:95
+msgid "Report"
+msgstr ""
+
+#: includes/class-wtut-admin.php:201
+msgid "You do not have permission to run a scan."
+msgstr ""
+
+#: includes/class-wtut-admin.php:253
+#: src/App.js:67
+msgid "Scan complete."
+msgstr ""
+
+#: includes/class-wtut-admin.php:257
+#: includes/class-wtut-rest.php:244
+msgid "A scan is already running. Please try again in a minute."
+msgstr ""
+
+#: includes/class-wtut-admin.php:261
+#: includes/class-wtut-rest.php:219
+#: includes/class-wtut-rest.php:250
+msgid "That is not a valid WordPress version. Use a version such as 7.2 or 7.2-RC1."
+msgstr ""
+
+#: includes/class-wtut-admin.php:265
+#: includes/class-wtut-rest.php:229
+msgid "Could not work out which WordPress version to check against. Please enter one."
+msgstr ""
+
+#: includes/class-wtut-admin.php:279
+#: src/ResultsTable.js:202
+#: src/StatusLegend.js:17
+#: src/Summary.js:32
+msgid "OK"
+msgstr ""
+
+#: includes/class-wtut-admin.php:281
+#: src/ResultsTable.js:200
+#: src/StatusLegend.js:25
+#: src/Summary.js:30
+msgid "Untested"
+msgstr ""
+
+#: includes/class-wtut-admin.php:283
+#: src/ResultsTable.js:199
+#: src/StatusLegend.js:33
+#: src/Summary.js:28
+msgid "At risk"
+msgstr ""
+
+#: includes/class-wtut-admin.php:285
+#: src/ResultsTable.js:201
+#: src/StatusLegend.js:41
+#: src/Summary.js:34
+msgid "Unknown"
+msgstr ""
+
+#: includes/class-wtut-admin.php:298
+msgid "Network"
+msgstr ""
+
+#: includes/class-wtut-admin.php:300
+msgid "Must-use"
+msgstr ""
+
+#: includes/class-wtut-admin.php:302
+msgid "Active"
+msgstr ""
+
+#. translators: %s: WordPress version.
+#: includes/class-wtut-admin.php:320
+#, php-format
+msgid "Declares support for WordPress %s or newer."
+msgstr ""
+
+#. translators: %s: WordPress version.
+#: includes/class-wtut-admin.php:323
+#, php-format
+msgid "Last tested with the release before %s."
+msgstr ""
+
+#: includes/class-wtut-admin.php:325
+msgid "One release behind, and the plugin has not been updated for two years or more."
+msgstr ""
+
+#. translators: 1: number of releases, 2: WordPress version.
+#: includes/class-wtut-admin.php:329
+#, php-format
+msgid "%1$d release behind %2$s."
+msgid_plural "%1$d releases behind %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-wtut-admin.php:334
+msgid "Behind the target, but the WordPress release list is unavailable, so the distance is unknown."
+msgstr ""
+
+#: includes/class-wtut-admin.php:336
+msgid "No \"Tested up to\" version found in the plugin's readme or update data."
+msgstr ""
+
+#: includes/class-wtut-admin.php:349
+msgid "estimated: no beta or release candidate is available yet"
+msgstr ""
+
+#: includes/class-wtut-admin.php:351
+msgid "already released and available as an update"
+msgstr ""
+
+#: includes/class-wtut-admin.php:353
+msgid "from the current beta or release candidate"
+msgstr ""
+
+#: includes/class-wtut-admin.php:355
+msgid "chosen by you"
+msgstr ""
+
+#: includes/class-wtut-admin.php:366
+msgid "You do not have permission to view this page."
+msgstr ""
+
+#: includes/class-wtut-admin.php:383
+msgid "A scan is running right now."
+msgstr ""
+
+#: includes/class-wtut-admin.php:387
+msgid "No scan has been run yet. Press \"Scan now\" to check your active plugins against the next WordPress release."
+msgstr ""
+
+#: includes/class-wtut-admin.php:399
+#: src/ResultsTable.js:463
+msgid "\"Tested up to\" is the version declared by the plugin author. It is not proof that a plugin works or does not work with that release."
+msgstr ""
+
+#: includes/class-wtut-admin.php:412
+#: src/App.js:174
+msgid "Loading…"
+msgstr ""
+
+#: includes/class-wtut-admin.php:413
+msgid "This screen needs JavaScript. Turn it on in your browser, or run \"wp tested-up-to check\" from the command line."
+msgstr ""
+
+#. translators: 1: date and time, 2: how long ago, such as "5 minutes".
+#: includes/class-wtut-admin.php:449
+#, php-format
+msgid "%1$s (%2$s ago)"
+msgstr ""
+
+#. translators: %s: WordPress version, in bold.
+#. translators: %s: WordPress version.
+#: includes/class-wtut-admin.php:457
+#: src/Summary.js:115
+#, js-format,php-format
+msgid "Checked against WordPress %s"
+msgstr ""
+
+#. translators: %s: date and time of the scan.
+#. translators: %s: date and time of the scan, and how long ago it was.
+#: includes/class-wtut-admin.php:469
+#: src/Summary.js:91
+#, js-format,php-format
+msgid "Last scan: %s"
+msgstr ""
+
+#: includes/class-wtut-admin.php:510
+#: src/ScanForm.js:72
+msgid "WordPress version to check against"
+msgstr ""
+
+#: includes/class-wtut-admin.php:511
+msgid "automatic"
+msgstr ""
+
+#: includes/class-wtut-admin.php:514
+#: src/ScanForm.js:106
+msgid "Include must-use plugins"
+msgstr ""
+
+#: includes/class-wtut-admin.php:515
+#: src/ScanForm.js:119
+msgid "Refresh plugin update data first (slower)"
+msgstr ""
+
+#: includes/class-wtut-admin.php:517
+#: src/ScanForm.js:134
+msgid "Scan now"
+msgstr ""
+
+#: includes/class-wtut-command.php:144
+msgid "Could not determine the target WordPress version. Please provide a valid --target=<version>."
+msgstr ""
+
+#: includes/class-wtut-command.php:153
+msgid "Could not determine the installed WordPress version."
+msgstr ""
+
+#. translators: %s: estimated WordPress version.
+#: includes/class-wtut-command.php:161
+#, php-format
+msgid "Target WordPress version: %s (estimated)."
+msgstr ""
+
+#. translators: %s: released WordPress version.
+#: includes/class-wtut-command.php:169
+#, php-format
+msgid "Target WordPress version: %s (already released)."
+msgstr ""
+
+#: includes/class-wtut-command.php:193
+msgid "No plugins matched the requested criteria."
+msgstr ""
+
+#: includes/class-wtut-command.php:199
+msgid "Note: \"Tested up to\" is the version declared by the plugin author. It is not proof of compatibility."
+msgstr ""
+
+#. translators: %s: comma-separated list of fields the report can be sorted by.
+#: includes/class-wtut-command.php:219
+#, php-format
+msgid "Invalid --orderby field. Supported values: %s."
+msgstr ""
+
+#: includes/class-wtut-command.php:229
+msgid "Invalid --order value. Use asc or desc."
+msgstr ""
+
+#: includes/class-wtut-command.php:304
+msgid "Invalid target version. Use a version such as 7.2 or 7.2-RC1."
+msgstr ""
+
+#. translators: %s: comma-separated list of supported status values.
+#: includes/class-wtut-command.php:334
+#, php-format
+msgid "Invalid status. Supported values: %s."
+msgstr ""
+
+#. translators: %s: comma-separated list of invalid field names.
+#: includes/class-wtut-command.php:375
+#, php-format
+msgid "Unknown report field(s): %s."
+msgstr ""
+
+#: includes/class-wtut-command.php:386
+msgid "Invalid format. Use table, json, csv, or yaml."
+msgstr ""
+
+#. translators: %s: comma-separated list of supported status values.
+#: includes/class-wtut-command.php:421
+#, php-format
+msgid "Invalid --fail-on status. Supported values: %s."
+msgstr ""
+
+#. translators: 1: status name, 2: number of plugins.
+#: includes/class-wtut-command.php:432
+#, php-format
+msgid "CI check failed: found %2$d plugin(s) with status \"%1$s\"."
+msgstr ""
+
+#: includes/class-wtut-extensions.php:60
+msgid "Scheduled scans and email digest"
+msgstr ""
+
+#: includes/class-wtut-extensions.php:61
+msgid "Scan on a schedule and get one short email listing the plugins that need attention."
+msgstr ""
+
+#: includes/class-wtut-extensions.php:66
+msgid "Update watch alerts"
+msgstr ""
+
+#: includes/class-wtut-extensions.php:67
+msgid "Be told when a plugin has a new update, a test version, or a changed \"Tested up to\"."
+msgstr ""
+
+#: includes/class-wtut-extensions.php:72
+msgid "Slack, Teams and webhook alerts"
+msgstr ""
+
+#: includes/class-wtut-extensions.php:73
+msgid "Send the same alerts to the chat tool your team already uses."
+msgstr ""
+
+#: includes/class-wtut-extensions.php:78
+msgid "Scan history and trends"
+msgstr ""
+
+#: includes/class-wtut-extensions.php:79
+msgid "Keep past scans and see whether your site is getting safer or riskier over time."
+msgstr ""
+
+#: includes/class-wtut-extensions.php:84
+msgid "Branded client reports"
+msgstr ""
+
+#: includes/class-wtut-extensions.php:85
+msgid "Download a clean PDF or CSV report with your own name and logo to send to clients."
+msgstr ""
+
+#: includes/class-wtut-extensions.php:90
+msgid "Dashboard for many sites"
+msgstr ""
+
+#: includes/class-wtut-extensions.php:91
+msgid "See every site you manage in one place."
+msgstr ""
+
+#: includes/class-wtut-list-table.php:217
+#: src/ResultsTable.js:256
+msgid "Plugin"
+msgstr ""
+
+#: includes/class-wtut-list-table.php:218
+#: src/ResultsTable.js:262
+msgid "Version"
+msgstr ""
+
+#: includes/class-wtut-list-table.php:219
+#: src/ResultsTable.js:268
+msgid "Tested up to"
+msgstr ""
+
+#: includes/class-wtut-list-table.php:220
+#: src/ResultsTable.js:274
+msgid "Status"
+msgstr ""
+
+#: includes/class-wtut-list-table.php:221
+msgid "Type"
+msgstr ""
+
+#: includes/class-wtut-list-table.php:222
+#: src/ResultsTable.js:281
+msgid "Details"
+msgstr ""
+
+#: includes/class-wtut-list-table.php:263
+msgid "All"
+msgstr ""
+
+#: includes/class-wtut-list-table.php:349
+#: src/ResultsTable.js:224
+msgid "Search plugins"
+msgstr ""
+
+#: includes/class-wtut-list-table.php:359
+msgid "No plugins match your filters."
+msgstr ""
+
+#: includes/class-wtut-list-table.php:364
+msgid "No plugins were found."
+msgstr ""
+
+#. translators: %s: WordPress version.
+#: includes/class-wtut-news.php:65
+#, php-format
+msgid "WordPress %s is out"
+msgstr ""
+
+#: includes/class-wtut-news.php:67
+msgid "Your site already runs this version. The list below shows which plugins have declared they work with it."
+msgstr ""
+
+#. translators: 1: the version the site runs, 2: the newer WordPress version.
+#: includes/class-wtut-news.php:70
+#, php-format
+msgid "Your site runs %1$s. Before you update to %2$s, check the plugins below."
+msgstr ""
+
+#. translators: %s: WordPress version.
+#: includes/class-wtut-news.php:80
+#, php-format
+msgid "WordPress %s is on its way"
+msgstr ""
+
+#: includes/class-wtut-news.php:81
+msgid "A test version is out, but the final release is not. Plugin authors are still updating their plugins, so use this list as an early warning and check it again later."
+msgstr ""
+
+#. translators: %s: WordPress version.
+#: includes/class-wtut-news.php:88
+#, php-format
+msgid "WordPress %s is expected next"
+msgstr ""
+
+#: includes/class-wtut-news.php:89
+msgid "No test version is out yet, so this is our best guess at the next release. Check again when a beta appears."
+msgstr ""
+
+#. translators: %s: WordPress version.
+#: includes/class-wtut-news.php:96
+#, php-format
+msgid "Checking against WordPress %s"
+msgstr ""
+
+#: includes/class-wtut-news.php:97
+msgid "You chose this version yourself."
+msgstr ""
+
+#: includes/class-wtut-news.php:154
+msgid "No plugin updates are waiting."
+msgstr ""
+
+#. translators: %d: number of plugin updates.
+#: includes/class-wtut-news.php:162
+#, php-format
+msgid "%d plugin update is ready"
+msgid_plural "%d plugin updates are ready"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of plugin updates.
+#: includes/class-wtut-news.php:170
+#, php-format
+msgid "%d needs a closer look"
+msgid_plural "%d need a closer look"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-wtut-next-step.php:52
+msgid "Open the support page"
+msgstr ""
+
+#: includes/class-wtut-next-step.php:60
+msgid "A newer version says it works with this release. Back up your site, then use the Update button."
+msgstr ""
+
+#: includes/class-wtut-next-step.php:67
+msgid "Ask the author on the support page whether it works with this release. If it has not been updated for a long time, look for an alternative."
+msgstr ""
+
+#: includes/class-wtut-next-step.php:68
+msgid "Contact the plugin’s developer to ask whether it works with this release. If it has not been updated for a long time, look for an alternative."
+msgstr ""
+
+#: includes/class-wtut-next-step.php:78
+msgid "The author has not confirmed this release yet. Look at the support page for news, and check again after the next plugin update."
+msgstr ""
+
+#: includes/class-wtut-next-step.php:79
+msgid "The author has not confirmed this release yet. Check the developer’s website for news, and check again after the next plugin update."
+msgstr ""
+
+#: includes/class-wtut-next-step.php:90
+msgid "Open the plugin page"
+msgstr ""
+
+#: includes/class-wtut-next-step.php:97
+msgid "No tested version could be found. Check whether the plugin is still maintained before you rely on it."
+msgstr ""
+
+#: includes/class-wtut-rest.php:157
+msgid "You do not have permission to use Tested Up To."
+msgstr ""
+
+#: includes/class-wtut-rest.php:172
+msgid "That choice is not recognised."
+msgstr ""
+
+#: includes/class-wtut-rest.php:277
+msgid "Please confirm that you have a backup before updating."
+msgstr ""
+
+#: includes/class-wtut-rest.php:288
+msgid "Run a scan first."
+msgstr ""
+
+#: includes/class-wtut-rest.php:305
+msgid "That plugin is not in the latest scan. Please scan again."
+msgstr ""
+
+#: includes/class-wtut-rest.php:333
+msgid "The update finished, but the list could not be refreshed. Please press \"Scan now\"."
+msgstr ""
+
+#: includes/class-wtut-rest.php:435
+#: src/ScanForm.js:28
+msgid "Automatic (recommended)"
+msgstr ""
+
+#. translators: 1: WordPress version, 2: short note such as "released".
+#: includes/class-wtut-rest.php:450
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#: includes/class-wtut-rest.php:459
+msgid "released, available as an update"
+msgstr ""
+
+#: includes/class-wtut-rest.php:467
+msgid "beta or release candidate"
+msgstr ""
+
+#: includes/class-wtut-rest.php:472
+msgid "estimated next release"
+msgstr ""
+
+#: includes/class-wtut-rest.php:476
+msgid "your current version"
+msgstr ""
+
+#: includes/class-wtut-site-health.php:41
+msgid "Plugins are ready for the next WordPress release"
+msgstr ""
+
+#: includes/class-wtut-site-health.php:72
+msgid "Plugins"
+msgstr ""
+
+#: includes/class-wtut-site-health.php:79
+msgid "Open Tested Up To"
+msgstr ""
+
+#: includes/class-wtut-site-health.php:96
+msgid "Check your plugins before the next WordPress release"
+msgstr ""
+
+#: includes/class-wtut-site-health.php:97
+msgid "No scan has been run yet, so it is not known whether your plugins are ready for the next WordPress release."
+msgstr ""
+
+#. translators: 1: number of plugins, 2: WordPress version.
+#: includes/class-wtut-site-health.php:112
+#, php-format
+msgid "%1$d plugin may not be ready for WordPress %2$s"
+msgid_plural "%1$d plugins may not be ready for WordPress %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of at-risk plugins, 2: number of untested plugins, 3: WordPress version.
+#: includes/class-wtut-site-health.php:123
+#, php-format
+msgid "The last scan found %1$d at risk and %2$d untested plugins for WordPress %3$s. Open Tested Up To to see which ones and what to do next."
+msgstr ""
+
+#: includes/class-wtut-site-health.php:134
+msgid "Your plugin check is out of date"
+msgstr ""
+
+#. translators: %d: number of days.
+#: includes/class-wtut-site-health.php:137
+#, php-format
+msgid "The last scan is more than %d days old. Run a new one to see where your plugins stand."
+msgstr ""
+
+#. translators: %s: WordPress version.
+#: includes/class-wtut-site-health.php:147
+#, php-format
+msgid "Your plugins are ready for WordPress %s"
+msgstr ""
+
+#: includes/class-wtut-site-health.php:150
+msgid "The last scan found no plugins that are at risk or untested."
+msgstr ""
+
+#. translators: %s: WordPress version.
+#: includes/class-wtut-updater.php:155
+#, php-format
+msgid "The new version says it was tested with WordPress %s."
+msgstr ""
+
+#. translators: 1: version the new plugin release was tested with, 2: WordPress version of the scan.
+#: includes/class-wtut-updater.php:161
+#, php-format
+msgid "The new version was only tested up to WordPress %1$s, and this scan checks against %2$s."
+msgstr ""
+
+#: includes/class-wtut-updater.php:166
+msgid "The new version does not say which WordPress version it was tested with."
+msgstr ""
+
+#: includes/class-wtut-updater.php:168
+msgid "This is a major version change, which is more likely to change how the plugin works."
+msgstr ""
+
+#: includes/class-wtut-updater.php:170
+msgid "WordPress has no download for this update. It may need a license or a manual update."
+msgstr ""
+
+#: includes/class-wtut-updater.php:172
+msgid "This update needs a newer WordPress or PHP version than this site has."
+msgstr ""
+
+#: includes/class-wtut-updater.php:174
+msgid "This plugin is network-activated, so it is updated from the Network Admin."
+msgstr ""
+
+#: includes/class-wtut-updater.php:176
+msgid "Must-use plugins are updated by hand."
+msgstr ""
+
+#: includes/class-wtut-updater.php:178
+msgid "This plugin is updated from the Plugins page, because this screen is part of it."
+msgstr ""
+
+#: includes/class-wtut-updater.php:199
+msgid "You do not have permission to update plugins."
+msgstr ""
+
+#: includes/class-wtut-updater.php:207
+msgid "File changes are turned off on this site, so plugins cannot be updated here."
+msgstr ""
+
+#: includes/class-wtut-updater.php:227
+msgid "That plugin is not installed."
+msgstr ""
+
+#: includes/class-wtut-updater.php:249
+msgid "This update cannot be started from here. Please use the Plugins page."
+msgstr ""
+
+#: includes/class-wtut-updater.php:257
+msgid "Another update is already running. Please wait for it to finish."
+msgstr ""
+
+#: includes/class-wtut-updater.php:311
+msgid "WordPress needs file access details to update plugins on this server. Please update from the Plugins page."
+msgstr ""
+
+#: includes/class-wtut-updater.php:315
+msgid "The plugin could not be updated."
+msgstr ""
+
+#: includes/class-wtut-updater.php:324
+msgid "The plugin was updated, but it could not be switched back on. Please activate it from the Plugins page."
+msgstr ""
+
+#. translators: %s: the error message from WordPress.
+#: includes/class-wtut-updater.php:349
+#, php-format
+msgid "The update did not finish. %s Please check the Plugins page to see the state of the plugin."
+msgstr ""
+
+#: includes/class-wtut-whats-new.php:46
+msgid "Welcome to Tested Up To"
+msgstr ""
+
+#: includes/class-wtut-whats-new.php:49
+msgid "See which plugins are at risk"
+msgstr ""
+
+#: includes/class-wtut-whats-new.php:50
+msgid "Every plugin gets a status, so you know what to check before a WordPress update."
+msgstr ""
+
+#: includes/class-wtut-whats-new.php:53
+msgid "Update safe plugins from here"
+msgstr ""
+
+#: includes/class-wtut-whats-new.php:54
+msgid "Plugins whose update is declared ready for the next WordPress release can be updated one at a time, after you confirm you have a backup."
+msgstr ""
+
+#: includes/class-wtut-whats-new.php:57
+msgid "Sort the WP-CLI report"
+msgstr ""
+
+#: includes/class-wtut-whats-new.php:58
+msgid "Use --orderby and --order to sort the command-line report by plugin, version, tested version or status."
+msgstr ""
+
+#: src/api.js:89
+msgid "Your session has expired. Reload this page and try again."
+msgstr ""
+
+#: src/api.js:94
+msgid "Could not reach your site. Check your connection and try again."
+msgstr ""
+
+#: src/api.js:99
+msgid "Your site sent back something unexpected. Reload the page, and check the PHP error log if it keeps happening."
+msgstr ""
+
+#: src/api.js:106
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: src/api.js:166
+msgid "We lost contact with your site while the update was running. It may still be finishing, so do not start another update. Wait a minute, then reload this page and check the plugin’s version."
+msgstr ""
+
+#. translators: 1: plugin name, 2: new version.
+#: src/App.js:85
+#, js-format
+msgid "%1$s was updated to %2$s."
+msgstr ""
+
+#: src/App.js:138
+msgid "Scan results"
+msgstr ""
+
+#: src/App.js:139
+msgid "Pro"
+msgstr ""
+
+#: src/App.js:185
+msgid "Try again"
+msgstr ""
+
+#: src/App.js:198
+msgid "An update is already running on this site. Updates are paused here until it finishes. Reload the page in a minute."
+msgstr ""
+
+#: src/App.js:222
+msgid "Tested Up To sections"
+msgstr ""
+
+#: src/App.js:261
+msgid "Find out which plugins are ready"
+msgstr ""
+
+#: src/App.js:267
+msgid "Run a scan to see which of your plugins have not been tested with the next WordPress release. It only reads information, and it changes nothing on your site."
+msgstr ""
+
+#: src/App.js:285
+msgid "Run your first scan"
+msgstr ""
+
+#: src/ExportButtons.js:51
+msgid "Report copied. You can paste it into an email or message."
+msgstr ""
+
+#: src/ExportButtons.js:55
+msgid "The report could not be copied. Please try again."
+msgstr ""
+
+#: src/ExportButtons.js:64
+msgid "The CSV file was saved."
+msgstr ""
+
+#: src/ExportButtons.js:70
+msgid "Copy report"
+msgstr ""
+
+#: src/ExportButtons.js:77
+msgid "Download CSV"
+msgstr ""
+
+#: src/ProTab.js:43
+msgid "Tested Up To Pro"
+msgstr ""
+
+#: src/ProTab.js:46
+msgid "Thank you for supporting Tested Up To. Your extra features are listed below."
+msgstr ""
+
+#: src/ProTab.js:50
+msgid "A separate add-on is planned for people who look after many sites. Everything you see in this plugin stays free and keeps working."
+msgstr ""
+
+#: src/ProTab.js:67
+msgid "Available"
+msgstr ""
+
+#: src/ProTab.js:68
+msgid "Planned"
+msgstr ""
+
+#: src/ProTab.js:84
+msgid "Learn more"
+msgstr ""
+
+#: src/ResultsTable.js:198
+msgid "All statuses"
+msgstr ""
+
+#: src/ResultsTable.js:209
+msgid "Filter by status"
+msgstr ""
+
+#: src/ResultsTable.js:230
+msgid "Search plugins…"
+msgstr ""
+
+#. translators: 1: number of plugins shown, 2: total number of plugins.
+#: src/ResultsTable.js:237
+#, js-format
+msgid "Showing %1$d of %2$d"
+msgstr ""
+
+#: src/ResultsTable.js:290
+msgid "No plugins match your search."
+msgstr ""
+
+#. translators: %s: new plugin version.
+#: src/ResultsTable.js:322
+#, js-format
+msgid "Update: %s"
+msgstr ""
+
+#: src/ResultsTable.js:357
+msgid "Update"
+msgstr ""
+
+#: src/ResultsTable.js:369
+#: src/UpdateNews.js:37
+msgid "Open on Plugins page"
+msgstr ""
+
+#: src/ResultsTable.js:383
+msgid "Hide"
+msgstr ""
+
+#: src/ResultsTable.js:387
+msgid "Why?"
+msgstr ""
+
+#: src/ResultsTable.js:412
+msgid "About the update:"
+msgstr ""
+
+#: src/ResultsTable.js:425
+msgid "What to do next:"
+msgstr ""
+
+#: src/ReviewBanner.js:32
+msgid "Review Tested Up To"
+msgstr ""
+
+#: src/ReviewBanner.js:36
+msgid "Is Tested Up To useful to you?"
+msgstr ""
+
+#: src/ReviewBanner.js:39
+msgid "A short review on WordPress.org helps other site owners find it. It takes about a minute."
+msgstr ""
+
+#: src/ReviewBanner.js:51
+msgid "Yes, review it"
+msgstr ""
+
+#: src/ReviewBanner.js:58
+msgid "No"
+msgstr ""
+
+#: src/ReviewBanner.js:65
+msgid "Skip"
+msgstr ""
+
+#: src/ReviewBanner.js:72
+msgid "Never ask again"
+msgstr ""
+
+#: src/ScanForm.js:49
+msgid "Other version…"
+msgstr ""
+
+#: src/ScanForm.js:86
+msgid "Version to check against"
+msgstr ""
+
+#: src/ScanForm.js:92
+msgid "for example 7.3"
+msgstr ""
+
+#: src/ScanForm.js:133
+msgid "Scanning…"
+msgstr ""
+
+#: src/StatusLegend.js:18
+msgid "The plugin author says it works with this WordPress version."
+msgstr ""
+
+#: src/StatusLegend.js:26
+msgid "The author tested it with the previous WordPress version but has not confirmed this one yet. Usually fine, but worth watching."
+msgstr ""
+
+#: src/StatusLegend.js:34
+msgid "It was last tested two or more WordPress versions ago, or it has not been updated for over two years. It is the most likely to cause problems."
+msgstr ""
+
+#: src/StatusLegend.js:42
+msgid "No tested version could be found, so there is nothing to compare."
+msgstr ""
+
+#: src/StatusLegend.js:52
+msgid "What do the statuses mean?"
+msgstr ""
+
+#: src/StatusLegend.js:69
+msgid "\"Tested up to\" is what the plugin author declares. It is a guide, not proof that a plugin works or fails."
+msgstr ""
+
+#: src/UpdateConfirm.js:31
+msgid "Updating… please wait"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: src/UpdateConfirm.js:42
+#, js-format
+msgid "Updating %s…"
+msgstr ""
+
+#: src/UpdateConfirm.js:47
+msgid "Do not refresh this page, close it, or change anything until the update is finished. Stopping halfway can leave the plugin broken."
+msgstr ""
+
+#. translators: %s: plugin name.
+#: src/UpdateConfirm.js:60
+#, js-format
+msgid "Update %s?"
+msgstr ""
+
+#. translators: 1: old version, 2: new version.
+#: src/UpdateConfirm.js:69
+#, js-format
+msgid "This will update from %1$s to %2$s."
+msgstr ""
+
+#: src/UpdateConfirm.js:75
+msgid "Take a backup first. Updates can occasionally break a site, and a recent backup of your files and database lets you restore it."
+msgstr ""
+
+#: src/UpdateConfirm.js:81
+msgid "I have a recent backup of my site."
+msgstr ""
+
+#: src/UpdateConfirm.js:90
+msgid "Cancel"
+msgstr ""
+
+#: src/UpdateConfirm.js:97
+msgid "Update now"
+msgstr ""
+
+#. translators: 1: installed plugin version, 2: new plugin version.
+#: src/UpdateNews.js:29
+#, js-format
+msgid "%1$s to %2$s"
+msgstr ""
+
+#: src/UpdateNews.js:64
+#: src/UpdateNews.js:66
+msgid "Update news"
+msgstr ""
+
+#: src/UpdateNews.js:86
+msgid "Ready to update"
+msgstr ""
+
+#: src/UpdateNews.js:105
+msgid "Needs a closer look"
+msgstr ""
+
+#: src/WhatsNew.js:22
+msgid "What’s new"
+msgstr ""
+
+#. translators: %s: plugin version number.
+#: src/WhatsNew.js:29
+#, js-format
+msgid "New in %s"
+msgstr ""
+
+#: src/WhatsNew.js:37
+msgid "Close"
+msgstr ""
+
+#: src/WhatsNew.js:53
+msgid "Got it"
+msgstr ""

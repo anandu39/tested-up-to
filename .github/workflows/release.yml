@@ -1,0 +1,92 @@
+# Builds the release zip. Runs ONLY when you push a tag, for example:
+#   git tag 1.0.0 && git push origin 1.0.0          (final release)
+#   git tag 1.0.0-rc1 && git push origin 1.0.0-rc1  (test build for a live site)
+# A tag with a dash in it (-rc1, -beta1) is treated as a test build: it is
+# marked as a pre-release and the version and Plugin Check checks only warn.
+
+name: Build release zip
+
+on:
+  push:
+    tags:
+      - '*'
+
+permissions:
+  contents: write
+
+jobs:
+  checks:
+    name: Tests and lint
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    name: Build zip
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Work out the version
+        id: meta
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          if [[ "$VERSION" == *-* ]]; then PRE=true; else PRE=false; fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$PRE" >> "$GITHUB_OUTPUT"
+
+      - name: Build assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Check the version numbers match the tag
+        continue-on-error: ${{ steps.meta.outputs.prerelease == 'true' }}
+        run: |
+          TAG_VERSION="${{ steps.meta.outputs.version }}"
+          HEADER_VERSION=$(grep -m1 -E '^[ *]*Version:' tested-up-to.php | sed -E 's/.*Version:[[:space:]]*//' | tr -d '\r')
+          STABLE_TAG=$(grep -m1 -E '^Stable tag:' readme.txt | sed -E 's/Stable tag:[[:space:]]*//' | tr -d '\r')
+          echo "Tag: $TAG_VERSION  Plugin header: $HEADER_VERSION  Stable tag: $STABLE_TAG"
+          if [ "$TAG_VERSION" != "$HEADER_VERSION" ] || [ "$TAG_VERSION" != "$STABLE_TAG" ]; then
+            echo "The tag, the plugin header and the readme Stable tag must all match."
+            exit 1
+          fi
+
+      - name: Build the zip using .distignore
+        run: |
+          mkdir -p dist/tested-up-to
+          grep -v -E '^\s*(#|$)' .distignore > /tmp/distignore-rules
+          rsync -a --exclude='.git' --exclude='.github' --exclude='dist' --exclude-from=/tmp/distignore-rules ./ dist/tested-up-to/
+          cd dist
+          zip -r -q "tested-up-to-${{ steps.meta.outputs.version }}.zip" tested-up-to
+          echo "Files in the zip:"
+          unzip -Z1 "tested-up-to-${{ steps.meta.outputs.version }}.zip" | sort
+
+      - name: Run Plugin Check on the release contents
+        continue-on-error: ${{ steps.meta.outputs.prerelease == 'true' }}
+        uses: WordPress/plugin-check-action@v1
+        with:
+          build-dir: dist/tested-up-to
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Tested Up To ${{ steps.meta.outputs.version }}
+          prerelease: ${{ steps.meta.outputs.prerelease == 'true' }}
+          files: dist/tested-up-to-${{ steps.meta.outputs.version }}.zip
+          body: |
+            ## Tested Up To ${{ steps.meta.outputs.version }}
+
+            ### Installation
+            1. Download the zip below.
+            2. In WordPress, go to Plugins > Add New > Upload Plugin.
+            3. Upload the zip and activate.
+
+            ### Requirements
+            - WordPress 6.6 or later
+            - PHP 7.4 or later
